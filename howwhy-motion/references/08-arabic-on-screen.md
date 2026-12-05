@@ -50,6 +50,25 @@ Arabic letters connect. Put each letter in its own element and the browser draws
 - If you round, round consistently or use "≈". (`0.067 s × 300,000 km/s` is 20,100 km; the true flight time for 20,200 km is 0.0673 s.)
 - Units in Latin (`km`, `ms`, `µs/day`) are fine inside an Arabic frame; isolate them, and keep them small and secondary.
 
+## Why the browser shapes Arabic, and when that stops being true
+
+The engine renders SVG in Chrome, and Chrome shapes Arabic correctly inside SVG `<text>`: it joins the
+letters, applies the font's contextual forms, and handles the bidi order, provided the text is in one text
+node. That is why this skill can draw Arabic in SVG at all.
+
+It stops being true the moment the renderer changes. Server-side SVG libraries (librsvg, resvg, cairosvg,
+most PDF exporters) draw the characters you give them in the order you give them, with no shaping: you get
+disconnected letters, or letters in the wrong order, or both. So:
+
+- keep the renderer a browser, or
+- if you must leave the browser, shape the text first with HarfBuzz (`harfbuzzjs` in JS, `uharfbuzz` in
+  Python) and feed the shaped glyph run to the SVG as paths, or
+- as a last resort, split into per-letter `<text>` nodes with a zero-width joiner after each letter, which is
+  what the `harakah` fixer automates (`10-tooling-landscape.md`).
+
+A film that reads correctly in the preview and wrong in the exported MP4 is almost always this: a different
+renderer, or text split across nodes.
+
 ## Safe zones (9:16, 1080×1920)
 
 - Top 250 px: platform header and search. Bottom 380 px: caption, handle, buttons. Right ~120 px on Reels/TikTok: the like/comment/share column.

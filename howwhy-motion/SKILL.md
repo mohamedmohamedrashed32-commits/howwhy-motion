@@ -43,6 +43,19 @@ What he is buying from you is **a video that does not feel cheap**. He has said 
 
 Each rule: **what**, **why**, **how you check it**. These are not suggestions. Where a rule and your taste disagree, the rule wins.
 
+Three things about this list, before you read it:
+
+- **When two rules collide, they are not equal.** The order is: his verbatim script, then his stated taste,
+  then factual correctness, then pacing and clarity, then style. Full precedence, and how to write a
+  controlled exception, in `references/14-verification-and-claims.md` §1. A rule in this file never outranks
+  his own message.
+- **The numbers are stable.** New rules are appended (R40, R41 …); nothing is renumbered, so "R34" means the
+  same thing forever, and a reference from outside this repository cannot rot.
+- **"Clean" is a defined state, not a feeling.** A cut is clean when it has zero blockers and zero majors in
+  the critique scorecard (`05-critique-loop.md` §3), passes the comprehension gate
+  (`16-comprehension-and-metaphor.md` §1), and passes every measured gate in `qa.py`. Anything short of that
+  is a draft, however good it looks.
+
 ### Planning
 
 **R1. Plan every second before you execute.**

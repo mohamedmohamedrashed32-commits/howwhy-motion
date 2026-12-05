@@ -130,3 +130,27 @@ If you need word-level timings, use a forced aligner rather than guessing from w
 - Invisible direction marks as an improvised fix.
 - Arabic-Indic numerals used as a pronunciation hack.
 - Changing the spoken wording after the audio was approved, without re-recording and re-syncing.
+
+## Which voice engine, and how the dictionary reaches it
+
+The pipeline's default voice is **edge-tts**, called by `scripts/make.py` per station:
+`python -m edge_tts --voice <name> --rate=<speed> --text "<the say line>"`. The defaults are
+`ar-EG-ShakirNeural` for Arabic and `en-US-AndrewNeural` for English, and a scene can override both with
+`voice_name` and `speed`. The owner's own recordings are used by pointing a station's `voice` field at an
+audio file instead of a `say` line.
+
+That matters for pronunciation because **edge-tts has no phoneme input**: you cannot hand it IPA. You control
+the read by controlling the text, which is why the pronunciation dictionary is a text transform and not a
+phoneme file:
+
+1. `templates/pronunciation.json` holds, per line, the **spoken form** (what the TTS receives) and the
+   **display form** (what appears on screen). They are allowed to differ, and often must: `٠.٠٦٧ ثانية` is
+   spoken "سبعة وستين مللي ثانية".
+2. Numbers, units, acronyms and Latin words are rewritten in the spoken form using Arabic letters that the
+   voice reads unambiguously, or kept in Latin if the voice handles them cleanly (it usually does for tech
+   terms, and usually does not for bare digits in Arabic).
+3. A different TTS engine changes the rewrite rules, not the dictionary's structure. If you move to a voice
+   that accepts SSML or phonemes, the same two columns still describe the job.
+
+The check is unchanged: generate the read, listen to it, and record what you heard in the pronunciation file
+before anything is timed to it (R29).
