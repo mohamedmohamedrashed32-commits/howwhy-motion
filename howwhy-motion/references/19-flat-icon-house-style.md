@@ -65,8 +65,9 @@ on a large area is already off-style.
 covers more than 0.3% of the frame. Any other hue fails the style.
 
 **R42 · The chip is the only frame furniture.** A rounded white chip with an orange bar on its
-left edge, title inside, top of the safe area. No rulers, no spec strips, no register columns,
-no corner leaders. Furniture is not what fills a frame in this style.
+left edge, title inside, top of the safe area. No eyebrow pill above it, no rulers, no spec
+strips, no register columns, no corner leaders. Furniture is not what fills a frame in this
+style.
 
 **R43 · Big pieces, not many pieces.** 1-4 line icons per beat, each 300-620 px tall, stroke
 8-10 px, round joins, flat fills. Detail comes from the icon's own construction, never from
@@ -81,6 +82,17 @@ move of its own, in the direction of the idea, lasting 0.6-0.9 s, and then holds
 
 **R46 · Voice and a bed, nothing else.** No per-element SFX. The bed dips at beat boundaries
 and returns; that dip is the transition.
+
+## Drawing craft: circles and the band
+
+- **A circle must be drawn with arc segments.** Four quadratic segments is an octagon, and at 1080
+  wide an octagon reads as a polygon at a glance. Use `A r r 0 1 1` arcs (two of them make a full
+  circle) or a cubic bezier circle. The same goes for any shape whose curve is the point of it.
+- **The drawing band is the middle of the frame.** Centre the drawings on the frame's midline and
+  keep the band at 600-650 px for a 1080x1920 film; a band of 520 px centred high leaves the lower
+  45% as empty paper, which is the fault this style is meant to avoid.
+- **The caption sits under the band with clear paper.** 60-70 px of clear space measured from the
+  drawing's lowest pixel is the working figure; `frame_mass.py` fails under 40 px.
 
 ## What this style is not
 

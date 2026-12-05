@@ -282,7 +282,7 @@ Three things about this list, before you read it:
 | 3 Voice | approved tone, one clip per line, measured durations (`scripts/audio_import.py --dir lines/<lang>`) | tone approved; durations measured from the track being rendered, never hardcoded (R47, `20-language-tracks.md`) |
 | 4 Sound test | bed + cues + duck under one line, mastered | owner has heard it |
 | 5 Animatic | picture locked to the real clips, unpolished | sync and story work |
-| 6 Render | 1080×1920, 30 fps, H.264 + AAC, −14 LUFS | `qa.py` passes |
+| 6 Render | 1080×1920, 30 fps, H.264 + AAC, −14 LUFS | `qa.py` passes, `title_check.py` passes (R51), `frame_mass.py` passes on the rendered frames (R48-R50) |
 | 7 Critique | `critique/vN.md` + fixes | zero blockers, zero majors |
 | 8 Deliver | MP4 + stills + project folder | owner's approval, then (and only then) upload |
 
@@ -296,6 +296,8 @@ python3 scripts/make.py video.json --stills -o out     # key frames + contact sh
 python3 scripts/make.py video.json --html -o out       # interactive preview in a browser
 python3 scripts/make.py video.json -o out              # render MP4 (headless Chrome + ffmpeg)
 python3 scripts/qa.py out/video.mp4 --json             # loudness, peaks, gaps, frozen stretches
+python3 scripts/title_check.py out/video.mp4           # R51: the title chip is in the video, not just the stills
+python3 scripts/frame_mass.py --stills out/stills --strict  # R48 same drawing band, R49 content at the close, R50 clear caption
 python3 scripts/qa.py out/video.mp4 --sheet out/s.png  # contact sheet from the finished file
 python3 scripts/music.py bed --vibe pulse --bpm 96 --bars 12 -o out/bed.wav
 python3 scripts/analyze.py reference.mp4 --out analysis/ref   # study a reference video
