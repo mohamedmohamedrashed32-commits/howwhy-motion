@@ -280,7 +280,7 @@ reference film (`19-flat-icon-house-style.md`), with the gates that keep it hone
 - **R43** big pieces: 1-4 drawings per beat, 600-650 px tall, 8-14 px strokes with round joins.
 - **R44** one caption, orange, bold, under the drawing, never travelling.
 - **R45** hold, then move once: the chip and caption never animate; each drawing makes one move of 0.6-0.9 s.
-- **R46** voice and a bed, nothing else: no per-element SFX.
+- **R46** no SFX on individual elements: voice and a bed, plus one soft pop on each scene change when the film calls for it.
 - **R47** timing comes from the track being rendered, never from the scene file (`20-language-tracks.md`).
 - **R48** the drawing band is the same every beat (`scripts/frame_mass.py`).
 - **R49** the film closes on content, never a blank field (`scripts/frame_mass.py`).

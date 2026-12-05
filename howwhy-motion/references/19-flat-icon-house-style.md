@@ -80,8 +80,10 @@ below the lowest icon. It repeats the idea in fewer words than the voice.
 move of its own, in the direction of the idea, lasting 0.6-0.9 s, and then holds. Micro-moves of
 0.03-0.13 s are allowed as follow-through; a second full move is not.
 
-**R46 · Voice and a bed, nothing else.** No per-element SFX. The bed dips at beat boundaries
-and returns; that dip is the transition.
+**R46 · No SFX on individual elements.** Voice and a bed, plus one soft pop on each scene
+change when the film calls for it. The pop sits on the boundary, not on the line start, and is
+short and quiet enough that it never lands on a word. An SFX on an element appearing inside a
+beat fails. The bed ducks under the voice and lifts in the gaps.
 
 ## Drawing craft: circles and the band
 
