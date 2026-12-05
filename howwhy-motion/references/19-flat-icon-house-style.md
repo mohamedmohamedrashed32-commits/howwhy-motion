@@ -146,3 +146,20 @@ carries no voice track).
 ## Open measurement to finish
 
 - The bed's instrument and level relative to the voice: needs a spectral pass, not just RMS.
+
+## The three checks a beat change has to survive
+
+`scripts/frame_mass.py --stills <dir> --strict` (rule names are printed with every failure):
+
+| Rule | What it measures | Why |
+|---|---|---|
+| R48 | the drawing band's height per beat, against the median | if one beat draws 500px and the next 200px, the fixed travel stops reading as the same gesture |
+| R49 | ink in the final frame | a blank closing frame is a failure, not a fade: hold the last drawing to the end |
+| R50 | the clear paper between the drawing and the caption, and that the caption is a real line | a drawing that enters the caption band is what makes Arabic text read as squashed |
+
+`scripts/title_check.py out/video.mp4` (R51) reads the finished file, not the stills: it samples
+each station mid-hold and fails when the title band is empty. This is the check that would have
+caught the baseOpacity bug, where the title never appeared in any video but appeared in every
+still.
+
+Both checks are meant to be run on the rendered output before anything is shown.
