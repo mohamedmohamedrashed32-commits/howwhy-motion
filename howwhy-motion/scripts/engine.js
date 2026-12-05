@@ -286,7 +286,7 @@ function setup(p) {
       const fallbackPos = slots[k % slots.length] || [0, 0];
       const x = it.x !== undefined ? it.x : fallbackPos[0];
       const y = it.y !== undefined ? it.y : fallbackPos[1];
-      const outer = el('g', { transform: `translate(${x} ${y})` }, g);
+      const outer = el('g', {}, g);   // position applied once, in render (was applied twice: 2x offset)
       const inner = el('g', {}, outer);
       const col = resolveColor(it.color, [C.orange, C.sky, C.teal, C.navy][k % 4]);
       const at = st.start + (it.at || 0);

@@ -18,15 +18,35 @@
         {
           "type": "svg",
           "x": 0,
-          "y": -110,
+          "y": -220,
           "scale": 1.45,
           "at": 0.3,
           "enter": "draw",
           "sfx": "ink",
           "paths": [
-            { "d": "M-110 -55 C-110 -120 110 -120 110 -55 L110 40 C110 90 55 105 0 105 C-55 105 -110 90 -110 40 Z", "stroke": "navy", "fill": "#EFF6FF", "width": 6, "delay": 0, "dur": 0.7 },
-            { "d": "M-50 -15 A14 14 0 1 1 -49.9 -15 Z M50 -15 A14 14 0 1 1 50.1 -15 Z", "stroke": "sky", "fill": "sky", "width": 5, "delay": 0.4, "dur": 0.4 },
-            { "d": "M-40 42 Q0 65 40 42", "stroke": "orange", "width": 7, "delay": 0.7, "dur": 0.4 }
+            {
+              "d": "M-110 -55 C-110 -120 110 -120 110 -55 L110 40 C110 90 55 105 0 105 C-55 105 -110 90 -110 40 Z",
+              "stroke": "navy",
+              "fill": "#EFF6FF",
+              "width": 6,
+              "delay": 0,
+              "dur": 0.7
+            },
+            {
+              "d": "M-50 -15 A14 14 0 1 1 -49.9 -15 Z M50 -15 A14 14 0 1 1 50.1 -15 Z",
+              "stroke": "sky",
+              "fill": "sky",
+              "width": 5,
+              "delay": 0.4,
+              "dur": 0.4
+            },
+            {
+              "d": "M-40 42 Q0 65 40 42",
+              "stroke": "orange",
+              "width": 7,
+              "delay": 0.7,
+              "dur": 0.4
+            }
           ],
           "text": "Language Model",
           "textY": 175
@@ -34,7 +54,7 @@
         {
           "type": "card",
           "x": 0,
-          "y": 300,
+          "y": 600,
           "width": 640,
           "height": 140,
           "color": "orange",
