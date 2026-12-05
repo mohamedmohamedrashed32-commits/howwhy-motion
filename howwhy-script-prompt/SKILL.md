@@ -83,6 +83,12 @@ Do not estimate runtime from a feeling and do not pad to a number. Count the wor
 add the pauses, and if the script does not fit, cut words. Never speed the voice past 1.20× to make a long
 script fit.
 
+The pace band is a planning figure and the table is a plan, not a length. Measured on one Arabic TTS voice,
+the read came out at 1.86 words per second at +8% and 2.11 at +35%, below the band, so budget from your own
+voice's measured rate. And never turn a rate percentage into a duration saving: speech rate is not linear in
+duration (0.538 s per word at +8% against 0.473 at +35%, where the rate ratio predicted 0.410). Render the
+real lines, measure them, and let that measured sum be the length.
+
 ## 3 · Process
 
 ### 1. Understand and research
@@ -108,7 +114,8 @@ not narrate what the viewer can see unless the narration adds meaning. Every lin
 Count words, apply the pace band in §2, add the pauses, and state a target plus a range ("الهدف ٣٥ ثانية،
 والمدى ٣٢–٣٨"). If the user asks for a length, adapt the script to it and say plainly when the topic cannot
 be carried that short. Recalculate after the voice exists: the measured clip is the truth, the estimate
-is a plan.
+is a plan. One number in the plan is a plan; the length is the measured sum of the rendered lines plus the
+pauses, and a faster rate never buys the saving the percentage implies.
 
 ### 5. Narration direction
 A ready-to-use voice prompt: Egyptian pronunciation and naturalness, character that suits the topic

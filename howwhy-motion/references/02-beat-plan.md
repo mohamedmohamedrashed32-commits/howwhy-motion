@@ -55,7 +55,7 @@ Run these over the finished table:
 
 ## 4. Word budget
 
-`words ≈ duration × wps × 0.85`, with wps measured from the delivered voice clips (Egyptian Arabic brisk ≈ 2.6–3.0). If the script is longer than the budget, do not speed the voice past 1.20× — cut words, and get the cut approved.
+`words ≈ duration × wps × 0.85`, with wps measured from the delivered voice clips (Egyptian Arabic brisk ≈ 2.6–3.0, a planning band, not a constant). Measure the delivered clips; do not derive wps from a rate percentage, because speech rate is not linear in duration. If the script is longer than the budget, do not speed the voice past 1.20× — cut words, and get the cut approved.
 
 ## 5. Scene JSON (the format the engine eats)
 
