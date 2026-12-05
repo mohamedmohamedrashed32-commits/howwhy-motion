@@ -272,6 +272,21 @@ Three things about this list, before you read it:
 *Why:* a film passed every other gate and the owner's verdict was "مش حلو خالص". Measured, its beats were 42-67% empty tiles with 0-7 drawn segments: one object in white space. Density is what makes a beat read as motion graphics instead of a slide, and it is the difference between a whiteboard and a slide deck.
 *Check:* `python3 scripts/frame_density.py scene.json --stills out/stills --strict` prints the numbers per beat and per still and exits 1 on any finding. Without `--stills` it runs the structural half, which needs no browser and is what CI runs. The thresholds and the calibration table: `18-frame-density.md`.
 
+**R41-R51 · the flat-icon house style and its gates.** A second house style, measured from a
+reference film (`19-flat-icon-house-style.md`), with the gates that keep it honest:
+
+- **R41** six colours, two accents (paper, pale fill, blue, orange, ink, grey; neither accent over 0.3%).
+- **R42** the chip is the only furniture: white rounded chip, orange bar on its left edge, no eyebrow pill above it.
+- **R43** big pieces: 1-4 drawings per beat, 600-650 px tall, 8-14 px strokes with round joins.
+- **R44** one caption, orange, bold, under the drawing, never travelling.
+- **R45** hold, then move once: the chip and caption never animate; each drawing makes one move of 0.6-0.9 s.
+- **R46** voice and a bed, nothing else: no per-element SFX.
+- **R47** timing comes from the track being rendered, never from the scene file (`20-language-tracks.md`).
+- **R48** the drawing band is the same every beat (`scripts/frame_mass.py`).
+- **R49** the film closes on content, never a blank field (`scripts/frame_mass.py`).
+- **R50** the caption band is clear: no drawing inside it, 40 px minimum gap (`scripts/frame_mass.py`).
+- **R51** the title is visible in the rendered video, not only in the stills (`scripts/title_check.py`).
+
 ## 3. The pipeline
 
 | Stage | Output | Gate before the next stage |
