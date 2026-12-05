@@ -33,6 +33,11 @@ def main():
     a.add_argument("--pause", type=float, help="override the silence added after every station")
     a.add_argument("--report", action="store_true", help="measure and print; write nothing")
     a.add_argument("-o", "--out", help="write the updated scene here instead of in place")
+    a.add_argument("--expect-total", type=float, metavar="SECONDS",
+                   help="fail unless the summed station durations match this within --tolerance; "
+                        "pass the measured length of the full voice track to catch a wrong line set")
+    a.add_argument("--tolerance", type=float, default=0.20, metavar="SECONDS",
+                   help="allowed difference for --expect-total (default 0.20 s)")
     args = a.parse_args()
 
     path = os.path.abspath(args.json)
@@ -74,6 +79,13 @@ def main():
         total += s["duration"]
         print("%2d  %-30s %6.2f  %5.2f  %7.2f" % (i, os.path.basename(full), read, pause, s["duration"]))
     print("total %.2fs over %d stations" % (total, len(stations)))
+    if args.expect_total is not None:
+        diff = abs(total - args.expect_total)
+        if diff > args.tolerance:
+            raise SystemExit("total %.2fs does not match the track's %.2fs (off by %.2fs, tolerance %.2f): "
+                             "wrong line set, a missing clip, or the wrong pause"
+                             % (total, args.expect_total, diff, args.tolerance))
+        print("total matches the track (%.2fs, off by %.2fs)" % (args.expect_total, diff))
 
     if args.report:
         print("report only: the scene was not changed")
