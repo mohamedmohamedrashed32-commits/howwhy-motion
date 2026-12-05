@@ -1,4 +1,4 @@
-# How & Why — Living Motion Director (v4.3)
+# How & Why — Living Motion Director (v4.9)
 
 A skill for making fast, narration-led 9:16 explainer videos for "إزاي وليه؟ | How & Why": custom
 vector drawing frame by frame on a whiteboard (navy + orange identity), real imagery when the subject
