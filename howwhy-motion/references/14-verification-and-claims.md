@@ -57,6 +57,10 @@ Every claim in the film has an epistemic status, recorded in `CLAIMS.md`:
 | **inference** | a reasonable conclusion not directly observed | "this is the best explanation" |
 | **analogy** | a comparison used to teach | "this is like that", and the film says so |
 | **unknown** | genuinely unsettled | the film says it is unknown |
+| **illustrative** | a demo or placeholder value that is not a factual claim | nothing: it belongs in a skill example, never in a film |
+
+An illustrative value is only for the demo scenes in `examples/`. It cannot appear in a film: a real
+film has no row whose source is "invented for the demo".
 
 A visual never implies more certainty than its claim's status. A derived number does not get a photograph of a real measurement; an analogy is not drawn in the same visual language as a measurement.
 
