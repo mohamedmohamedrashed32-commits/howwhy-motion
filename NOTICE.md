@@ -35,10 +35,39 @@ skill files themselves state.
 
 | What | Where it came from | Status |
 |---|---|---|
-| Arabic reel pacing: share of runtime in motion, static hold lengths, transition lengths, end-card holds | `sudadom/arabic-motion-graphics-skill` — https://github.com/sudadom/arabic-motion-graphics-skill — MIT, Copyright (c) 2026 Sudad Hassan (Dev Flow) | **third-party measurement.** Those numbers were measured by that project from a set of Arabic reels; they were not re-measured here. MIT permits reuse with this notice. The skill treats them as starting values, not laws (`references/01-directing-craft.md`, `03-motion-craft.md`, `13-shot-design-and-retention.md`) |
+| Arabic reel pacing: share of runtime in motion, static hold lengths, transition lengths, end-card holds | `sudadom/arabic-motion-graphics-skill` — https://github.com/sudadom/arabic-motion-graphics-skill — MIT, Copyright (c) 2026 Sudad Hassan (Dev Flow) | **third-party measurement, reused under MIT.** Not re-measured here. What was measured, how, and where it lives: §3.1 below |
 | Pacing and sound-design numbers | the `showtime` documentation (faviovazquez.github.io/showtime/docs) | craft writing, restated as defaults |
 | Review scorecard shape | 20cuts.com | adapted structure, our own severities |
 | Retention and length figures: median 54.96 s, 41.73 % watched, 18.46 % completion, rho −0.473 / −0.390 | "Duration, Retention, and Engagement in Short Science Videos: A Reanalysis of 48 TikTok Posts", Sapiens Global, 2025 — https://sapiensglobal.org/sgij/en/article/view/3 | one observational study; `references/15-length-policy.md` states its four limits and calls it weak corroboration, not the foundation |
+
+### 3.1 · The Arabic reel pacing numbers, exactly
+
+Source file: `skills/arabic-motion-graphics/references/pacing.md` in
+https://github.com/sudadom/arabic-motion-graphics-skill, MIT, Copyright (c) 2026 Sudad Hassan (Dev Flow).
+That file is the whole record of these numbers; nothing was re-measured for this repository.
+
+**How they were measured, in the source's own terms:** frame differencing at 10 fps, where a frame counts
+as "moving" when its mean pixel change passes a small threshold.
+
+**The sample:** "a set of high-performing Arabic reels". The source does not publish how many reels, which
+reels, or the threshold value. So these figures cannot be re-derived from either repository, and this notice
+does not pretend otherwise: they are that project's measurements, quoted with attribution. Anyone checking
+them should read the source file and judge the method there.
+
+**What the numbers are:**
+
+- Per style (flat explainer, kinetic collage, occasion): share of runtime in motion, typical static hold,
+  transition length, end-card hold.
+- Element timings: word-by-word Arabic text at 120–200 ms per word with 60–120 ms stagger, pill entrance
+  300–450 ms, a new step every 0.6–1.2 s, badge pop 350–500 ms, iris mask 500–700 ms, character swap
+  500–700 ms, end-card stagger 250–400 ms between items, URL typing 40–60 ms per character, and the rest of
+  that table.
+- Rhythm rules: something new at least every ~1.5 s in explainers and ~0.8 s in kinetic reels; a hold longer
+  than 2.5 s needs secondary motion; transitions cut to the beat or stay in the 0.3–0.7 s band.
+
+**Where this repository uses them:** `references/01-directing-craft.md`, `03-motion-craft.md`,
+`13-shot-design-and-retention.md`, and rule R9 in `SKILL.md`. They are starting values with a check attached,
+not laws: a cut that beats them and tests better wins.
 
 If you are the owner of any of these and want a figure removed or restated, open an issue: the intent is to
 attribute precisely, not to absorb someone else's work silently.
