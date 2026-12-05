@@ -5,9 +5,9 @@ Status is one of: measured, derived, modelled, inference, analogy, unknown (`14-
 
 | # | Claim as it appears on screen | Spoken form | Status | Source (URL / page / standard) | Arithmetic / reasoning | Verified |
 |---|---|---|---|---|---|---|
-| 1 | 20,200 km orbital altitude | عشرين ألف وميتين كيلومتر | measured | e.g. GPS.gov orbital parameters | given constant, checked against a second source | yes |
-| 2 | 67 ms signal travel time | سبعة وستين مللي ثانية | derived | derived from #1 | 20,200 km / 300,000 km/s = 0.0673 s = 67 ms | yes |
-| 3 | "the satellite knows your phone" (the wrong belief) | — | analogy | the opening hook | stated as a wrong belief and corrected in the same film | yes |
+| 1 | 343 m/s speed of sound in air at 20 °C | تلاتمية وتلاتة وأربعين متر في الثانية | measured | e.g. a physics handbook, checked against a second source | given constant, checked against a second source | yes |
+| 2 | 1.2 km travelled in 3.5 s | كيلومتر وميتين | derived | derived from #1 | 343 m/s × 3.5 s = 1,200 m | yes |
+| 3 | "the pipe is the delay" (the film's metaphor) | — | analogy | the film's own metaphor | stated as a metaphor, with its break point written in the beat plan | yes |
 
 ## Visual to claim map
 

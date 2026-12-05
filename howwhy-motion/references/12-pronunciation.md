@@ -7,9 +7,9 @@ Read this before the voice is recorded or generated, on every project. If a word
 Every narration line carries three fields:
 
 ```json
-{ "spoken": "عشرين ألف وميتين كيلومتر فوق سطح الأرض",
-  "display": "20,200 km فوق سطح الأرض",
-  "notes": "«ميتين» مش «مئتين»: كلام مصري" }
+{ "spoken": "مية وخمسين كيلومتر فوق سطح الأرض",
+  "display": "150 km فوق سطح الأرض",
+  "notes": "«مية» مش «مئة»: كلام مصري" }
 ```
 
 - **spoken** is what the voice says. It is Arabic words, spelled the way an Egyptian says them, with no raw symbols.
@@ -32,7 +32,7 @@ Write the spoken form in Arabic letters, and keep the Latin form on screen. The 
 
 | On screen | Spoken |
 |---|---|
-| GPS | جي بي إس |
+| URL | يو آر إل |
 | AI | إيه آي |
 | API | إيه بي آي |
 | USB | يو إس بي |
@@ -56,18 +56,18 @@ Write the spoken form in Arabic letters, and keep the Latin form on screen. The 
 
 Rules behind the table:
 
-1. **Initialisms are said as letters, acronyms are said as words.** GPS and API are letters; NASA and ESA are words. Do not apply one rule to both.
-2. **Never space or hyphen the letters** (`G P S`, `G-P-S`). It breaks the voice and it looks wrong on screen.
-3. **Never invent an Arabic spelling** for a term before checking how Egyptians actually say it. If you are unsure, say the full Arabic term instead: "نظام تحديد المواقع" is always safe.
+1. **Initialisms are said as letters, acronyms are said as words.** API and URL are letters; NASA and ESA are words. Do not apply one rule to both.
+2. **Never space or hyphen the letters** (`A P I`, `A-P-I`). It breaks the voice and it looks wrong on screen.
+3. **Never invent an Arabic spelling** for a term before checking how Egyptians actually say it. If you are unsure, say the full Arabic term instead of the abbreviation: a full term is always safe, an invented reading is not.
 4. **Do not translate an established abbreviation just to dodge pronunciation.** Keep it on screen, and translate its meaning only when the viewer needs the meaning.
 5. **One approved reading per term per film**, recorded in the project's `pronunciation.json`. The voice provider does not get to choose.
 
 ## 4 · Numbers
 
-- **Write the number in words in the spoken field.** `20,200` is not a narration string.
+- **Write the number in words in the spoken field.** `150` is not a narration string.
 - **Egyptian words, not MSA book-words.** Egyptians say ميتين, تلتمية, ألفين. Write what he would say.
-- **Group by what the number means.** 20,200 km is "عشرين ألف وميتين كيلومتر", not "اتنين صفر فاصلة…".
-- **Decimals are a warning sign.** `0.067 seconds` should not be read as a decimal at all: it is 67 milliseconds, "سبعة وستين مللي ثانية". Convert to a human unit before you write the line. If a decimal is genuinely needed, use فاصلة: "تسعة فاصلة تمانية".
+- **Group by what the number means.** 150 km is "مية وخمسين كيلومتر", not "واحد خمسة صفر…".
+- **Decimals are a warning sign.** `0.4 seconds` should not be read as a decimal at all: it is 400 milliseconds, "أربعمية مللي ثانية". Convert to a human unit before you write the line. If a decimal is genuinely needed, use فاصلة: "تسعة فاصلة تمانية".
 - **Years are years**: 2026 is "سنة ألفين وستة وعشرين", not "ألفين وستة وعشرين" alone when it could be a count.
 - **Ranges are relationships**: "من عشرين لتلاتين كيلومتر", not "عشرين شرطة ثلاثين".
 - **Zero and leading zeros**: never left to the voice. `0.067` is never "صفر فاصلة صفر ستة سبعة" in a science explainer.

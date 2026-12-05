@@ -25,7 +25,7 @@ Margins: top / bottom / side (px). Safe zone: x 80–960, y 250–1570.
 Anchor points, alignment rule (right-aligned for Arabic), one idea per frame.
 
 ## Recurring elements
-<board, grid, marker, stickers, badge, QR …>
+<board, grid, marker, stickers, badge, code …>
 
 ## Motion vocabulary
 | Move | Duration | Curve |
