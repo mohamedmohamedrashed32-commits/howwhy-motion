@@ -137,3 +137,17 @@ One model grading its own work is the weakest link in the loop. The fix is other
 | no silence anywhere, so no contrast | one deliberate near-silent beat before the answer |
 
 **Rules for using a second model:** it is a critic, never an author — its words never enter the script verbatim; it never sees the owner's private files or account details; every number it produces is checked before it is written anywhere; and the owner hears the outcome, not the transcript.
+
+## 6.1 · When a model is unreachable
+
+The rotation is Gemini, ChatGPT and Claude. Two of them can be down for reasons that have nothing to do
+with the film, and the honest move is to record that instead of pretending three reviewers saw it:
+
+| Model | What happens | What to do |
+|---|---|---|
+| Claude | refuses the owner's address ("linked to another account or used too recently") | ask which address is his, once; if none, drop it for this round |
+| DeepSeek | the site has no guest mode, and "Log in with Google" opens a popup that never loads | do not grind it: it needs either a signed-in session he sets up himself, or an API key from `platform.deepseek.com` used through the API |
+| Gemini, ChatGPT | sign-in through his own Google account in the browser | the normal path |
+
+Record in `critique/` which models actually reviewed the cut, which did not, and why. A critique file
+that names three reviewers when two ran is a false record, and the owner reads those files.

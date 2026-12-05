@@ -125,6 +125,8 @@ def main():
     ap.add_argument("--claims", default=None)
     ap.add_argument("--strict", action="store_true", help="also fail when a row has no source or is unverified")
     ap.add_argument("--ignore", default="", help="comma-separated numbers to ignore, e.g. beat ordinals")
+    ap.add_argument("--allow-missing-ledger", action="store_true",
+                    help="dry run only: do not fail when CLAIMS.md is absent")
     args = ap.parse_args()
 
     with open(args.scene, encoding="utf-8") as fh:
@@ -133,6 +135,7 @@ def main():
     claims_path = args.claims or os.path.join(os.path.dirname(os.path.abspath(args.scene)), "CLAIMS.md")
     if not os.path.exists(claims_path):
         claims_path = os.path.abspath("CLAIMS.md")
+    ledger_missing = not os.path.exists(claims_path)
     rows = ledger_rows(claims_path)
     index = ledger_numbers(rows)
     ignore = {norm(x) for x in args.ignore.split(",") if x.strip()}
@@ -164,6 +167,8 @@ def main():
         print()
 
     problems = []
+    if ledger_missing and not args.allow_missing_ledger:
+        problems.append(f"no claims ledger at {claims_path}: every project needs one before the first render (R34)")
     if uncovered:
         problems.append(f"{len(uncovered)} number(s) with no ledger row")
 
