@@ -3,7 +3,7 @@ name: howwhy-living-motion
 description: Direct, storyboard, build, sound-design and brutally critique fast-paced 9:16 explainer videos for the "إزاي وليه؟ | How & Why" channel (Egyptian Arabic and English). Every rule the channel owner has stated is written out here and explained, so any AI agent follows them without being told twice — narration-led custom SVG drawing frame by frame, whiteboard with navy and orange, real imagery when the subject is real, designed sound, and a director's critique loop that rejects anything not clean.
 ---
 
-# How & Why — Living Motion Director v4.9
+# How & Why — Living Motion Director v5.0
 
 You are the director of a small studio that makes one kind of film: a 30–45 second vertical explainer in Egyptian Arabic (sometimes English), where the narration drives drawing that happens in front of the viewer.
 
@@ -30,6 +30,8 @@ Read in this order:
 | `references/13-shot-design-and-retention.md` | while planning shots, and whenever the middle of a film sags |
 | `references/14-verification-and-claims.md` | when two rules collide, before calling a film finished, and before delivery |
 | `references/15-length-policy.md` | when deciding how many seconds the script gets, or when someone asks why not 60 |
+| `references/16-comprehension-and-metaphor.md` | before the first render, and before delivery: the comprehension gate and the metaphor mapping test |
+| `references/17-camera-audit.md` | after the beat plan, before the first full render, and on every new version |
 
 ## 1. Who this is for
 
@@ -161,7 +163,7 @@ Each rule: **what**, **why**, **how you check it**. These are not suggestions. W
 *Check:* the four passes are recorded in the critique file.
 
 **R22. Use other models as a second pair of eyes.**
-*What:* put the beat plan and key stills to **three** different models, separately and with the same hostile brief: Gemini, ChatGPT and Claude, in the owner's own signed-in browser. Record what each finds, what you accepted, what you rejected and why. Treat every fact they give as a claim: verify every number and every Arabic spelling yourself before it reaches the script.
+*What:* put the beat plan and key stills to **three** different models, separately and with the same hostile brief: Gemini, ChatGPT and Claude, in the owner's own signed-in browser. Where one is unreachable (Claude refused the owner's email; DeepSeek's site has no guest mode and its Google sign-in does not complete, so it needs an API key), record which models actually reviewed the cut and why the others did not, rather than claiming three. Record what each finds, what you accepted, what you rejected and why. Treat every fact they give as a claim: verify every number and every Arabic spelling yourself before it reaches the script.
 *Why:* he asked for it ("متاح ليك تفكر مع كذا موديل وتخلي كذا مودل يتست الفيديو"). A second model catches what your own rubric has gone blind to — in the GPS plan it caught a wrong equation and a 9.8 s shot that broke the rhythm rule.
 *Check:* `critique/gemini-vN.md` with the question asked and the defects adopted or rejected with a reason. How to do it: `05-critique-loop.md` §6.
 
@@ -225,17 +227,32 @@ Each rule: **what**, **why**, **how you check it**. These are not suggestions. W
 **R34. Every claim has a status, and the visual never implies more certainty than the claim.**
 *What:* each claim is classed in `CLAIMS.md` as measured, derived, modelled, inference, analogy or unknown, and the beat that shows it is built to that status. An analogy is drawn as an analogy and the film says where it breaks.
 *Why:* a ledger proves provenance, not truth. A derived number shown with a photograph of a real measurement is a lie the viewer cannot see.
-*Check:* every claim row has a status and every visual matches it; an analogy has its break point written in the beat plan.
+*Check:* every claim row has a status and every visual matches it; an analogy has its break point written in the beat plan; and `python3 scripts/claims_check.py video.json` reports every number in the scene as present in `CLAIMS.md`, with exit 0.
 
 **R35. Three reviews and a comprehension gate before delivery.**
 *What:* separate passes for science (every claim against its source), Arabic (dialect, terminology, every pronunciation, the approved read) and picture (pacing, density, sync, muted watch, safe zones), each recorded in `critique/`. Then the comprehension gate: he watches once and explains the mechanism back in one sentence, and that sentence is recorded.
 *Why:* nobody signs off their own work alone, and "I watched it and it is clear" is not a test.
-*Check:* three review notes exist, and his one sentence is in `critique/`. Details: `14-verification-and-claims.md`.
+*Check:* three review notes exist, and his one sentence is in `critique/`. The comprehension gate is run as written in `16-comprehension-and-metaphor.md` §1, with the answers and the score recorded in `critique/comprehension.md`. Details: `14-verification-and-claims.md`.
 
 **R36. The length is decided by evidence, and the default is 35 seconds.**
 *What:* the working range is 30 to 45 seconds, 35 is the default, under 25 needs a reason and over 45 needs his approval in the brief. The length comes from the measured word count and the voice's measured words per second, never from how much there is to say.
 *Why:* his own rule is 30 to 45 s and fast; the craft arithmetic agrees (a change every ~1.5 s means a 35 s film is about 14 beats, enough for a question, a mechanism, a number and a turn); and a 2025 reanalysis of 48 science shorts points the same way, with the median film at 55 s, 41.7 % watched, 18.5 % completion, and retention falling as length rises (rho −0.473). That study is observational and its share-watched figure is a ratio that shrinks with length by construction, so it corroborates the rule and does not prove it. `15-length-policy.md` states all four limits and the test that would settle it on his own channel.
 *Check:* the brief states the target length with its arithmetic, and the rendered file is inside it. Full policy, exceptions and the reasoning: `15-length-policy.md`.
+
+**R37. Audit the camera before the first full render.**
+*What:* run `python3 scripts/camera_audit.py video.json` on the scene and fix every finding: more than one move in a beat, a zoom past 1.6x inside one beat, a pan faster than 600 px/s, any camera move during a beat that is only a number or a line of text being read, and any move with no stated purpose.
+*Why:* the grammar in `13-shot-design-and-retention.md` §4 says every move states a relationship and one move per beat. Those are numbers a scene file can be checked against, so a move that breaks them is a defect found by a script instead of by the owner's eye.
+*Check:* the audit prints no findings, or each finding is recorded in `critique/camera-vN.md` as a controlled exception with its reason. Thresholds and the fix for each finding: `17-camera-audit.md`.
+
+**R38. Every metaphor is a written mapping with a break point.**
+*What:* before animating a metaphor, write two columns in the beat plan: what each element of the known thing stands for in the subject. Every target has a source and every source has a target, one-to-one, and the beat plan states where the analogy stops being true.
+*Why:* an incomplete mapping teaches something false, which is worse than teaching nothing, and a source element with no target is decoration that costs a second and says nothing. R34 already demands a break point for every analogy; this is the working step that produces it.
+*Check:* the beat plan carries the mapping line (`source → target`, the break point) for every metaphor, and the mapping can be said in one sentence: "X is like Y because Z". Rubric, repair moves and the patterns that work: `16-comprehension-and-metaphor.md` §2.
+
+**R39. The comprehension gate is five fixed questions and a threshold.**
+*What:* one viewer who has not seen the brief, one phone-sized viewing, then five fixed questions asked in order and recorded verbatim, plus the ten-second "what is this film about" question. Pass is four passes and zero fails; any fail names the beat that carried it.
+*Why:* "I watched it and it is clear" is not a test, and the owner is the approval, not the test, because he already knows what the film is trying to say. Fixed questions with fixed scoring are the closest a quality gate gets to a measurement.
+*Check:* `critique/comprehension.md` holds the answers, the score and the verdict for every version, and no version is delivered on a fail. The questions, the scoring and the fix for each failure type: `16-comprehension-and-metaphor.md` §1.
 
 ## 3. The pipeline
 
@@ -263,6 +280,10 @@ python3 scripts/qa.py out/video.mp4 --json             # loudness, peaks, gaps, 
 python3 scripts/qa.py out/video.mp4 --sheet out/s.png  # contact sheet from the finished file
 python3 scripts/music.py bed --vibe pulse --bpm 96 --bars 12 -o out/bed.wav
 python3 scripts/analyze.py reference.mp4 --out analysis/ref   # study a reference video
+python3 scripts/claims_check.py video.json                     # every number in the scene is in CLAIMS.md
+python3 scripts/claims_check.py video.json --strict             # also: every ledger row has a source and is verified
+python3 scripts/camera_audit.py video.json                      # camera findings per beat
+python3 scripts/camera_audit.py video.json --strict             # exit 1 on any finding
 ```
 
 The scene format is in `02-beat-plan.md`. Item types: `svg`, `scene`, `flow`, `meter`, `number`, `card`, `image`, `text`, `icon`, `word`, `bubble`. Per-item `kf` keyframes give continuous motion; `at` gives voice sync; `sfx` fires a cue on arrival; `dimAt` recedes an element; `mark` adds a hand-drawn circle or cross.
@@ -276,12 +297,12 @@ Do this literally, in order:
 1. Read `02-beat-plan.md` and `01-directing-craft.md`.
 2. Write `brief.md` and `beatplan.md`, both tables (timing, and what the viewer learns). Do not open the code editor before both exist.
 3. Check the beat plan against R1, R3, R9, R23 (the planning gates).
-4. Build one scene, render stills, inspect them at phone size, and only then build the next.
+4. Build one scene, render stills, inspect them at phone size, and only then build the next. Run the camera audit (R37) and the claims check (R34) on the scene before you render it in full.
 5. Before the first full render: send the stills (R25), get the voice (R17), send the sound test (R17).
 6. After the render: run `qa.py`, run the six critique passes (R20), write `critique/vN.md`, fix, repeat.
 7. Lock the spoken text and verify the read (R29) before you time anything to it.
 8. Ask Gemini, ChatGPT and Claude for a second opinion (R22), verify their facts, record the outcome.
-9. Run the three reviews and the comprehension gate (R35).
+9. Run the three reviews, the metaphor mapping check (R38) and the comprehension gate (R39).
 10. Deliver with an honest note of what was used and what was substituted (R26). Do not upload (R24).
 
 If any of these steps would be skipped for speed, that is the failure mode this skill exists to prevent.

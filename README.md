@@ -4,9 +4,9 @@ A production playbook for short, narration-led 9:16 explainer videos: custom vec
 
 ## What is inside
 
-- `howwhy-motion/SKILL.md`: 36 numbered rules, each with what / why / how to check, the pipeline, and the engine commands.
-- `howwhy-motion/references/`: 15 files, from directing craft and beat planning to Arabic on screen, pronunciation, shot design, reference analysis, tooling and verification.
-- `howwhy-motion/scripts/`: `make.py` (build and render), `engine.js` (the SVG engine), `qa.py` (measured checks), `music.py`, `sfx.py`, `analyze.py` (study a reference video).
+- `howwhy-motion/SKILL.md`: 39 numbered rules, each with what / why / how to check, the pipeline, and the engine commands.
+- `howwhy-motion/references/`: 17 files, from directing craft and beat planning to Arabic on screen, pronunciation, shot design, reference analysis, tooling and verification.
+- `howwhy-motion/scripts/`: `make.py` (build and render), `engine.js` (the SVG engine), `qa.py` (measured checks), `music.py`, `sfx.py`, `analyze.py` (study a reference video), `claims_check.py` (every number against the claims ledger), `camera_audit.py` (camera grammar per beat).
 - `howwhy-motion/templates/`: style bible, critique scorecard, claims ledger, pronunciation dictionary.
 - `howwhy-motion/examples/`: three working scene files.
 

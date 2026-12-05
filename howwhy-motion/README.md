@@ -1,4 +1,4 @@
-# How & Why — Living Motion Director (v4.9)
+# How & Why — Living Motion Director (v5.0)
 
 A skill for making fast, narration-led 9:16 explainer videos for "إزاي وليه؟ | How & Why": custom
 vector drawing frame by frame on a whiteboard (navy + orange identity), real imagery when the subject
@@ -9,7 +9,7 @@ and produce a film that looks and sounds like the channel.
 
 ## Start here
 
-1. `SKILL.md` — the operating manual: 36 numbered rules, the pipeline table, the engine commands, and a
+1. `SKILL.md` — the operating manual: 39 numbered rules, the pipeline table, the engine commands, and a
    section written directly to an agent ("If you are an AI agent reading this").
 2. `references/02-beat-plan.md` — the two tables you must write before any code: the per-second plan, and what the viewer learns.
 3. `references/05-critique-loop.md` — the passes, the scorecard, and how to use a second model as critic.
@@ -33,6 +33,8 @@ and produce a film that looks and sounds like the channel.
 | `13-shot-design-and-retention.md` | shot sizes, eye path, camera grammar, density budget, keeping the middle alive, and the rulings where rules collide |
 | `14-verification-and-claims.md` | rule precedence, controlled exceptions, how each rule is verified, claim status, the three reviews and the comprehension gate |
 | `15-length-policy.md` | the evidence behind 30 to 45 seconds, the 35 second default, and how to choose a length for a real script |
+| `16-comprehension-and-metaphor.md` | the comprehension gate as five fixed questions with a pass threshold, and the metaphor mapping rubric with its repair moves |
+| `17-camera-audit.md` | the camera checks a script can run, the thresholds, and the fix for each finding |
 
 ## Scripts
 
@@ -44,6 +46,8 @@ and produce a film that looks and sounds like the channel.
 | `scripts/music.py` | procedural beds (pulse / ambient / cinematic), tempo locked to the frame rate |
 | `scripts/sfx.py` | the studio SFX palette, synthesised, no licence |
 | `scripts/analyze.py` | study a reference video: contact sheets, motion strips, palette, pace, sound density |
+| `scripts/claims_check.py` | cross-check every number in a scene against `CLAIMS.md`; exit 1 on an unlisted number |
+| `scripts/camera_audit.py` | audit the camera per beat: moves per beat, zoom ratio, pan speed, moves during a read |
 
 ## Assets and examples
 
