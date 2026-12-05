@@ -12,22 +12,69 @@
       "id": "hook",
       "bg": "board",
       "duration": 3.2,
-      "camera": { "zoom": 1.0, "kf": [{ "t": 0, "zoom": 1.0 }, { "t": 3.2, "zoom": 1.05 }] },
+      "camera": {
+        "zoom": 1.0,
+        "kf": [
+          {
+            "t": 0,
+            "zoom": 1.0
+          },
+          {
+            "t": 3.2,
+            "zoom": 1.05
+          }
+        ],
+        "purpose": "push in 5% as the title lands: attention, not a reveal"
+      },
       "items": [
         {
-          "type": "svg", "x": 0, "y": 0, "at": 0.1, "sfx": "ink",
+          "type": "svg",
+          "x": 0,
+          "y": 0,
+          "at": 0.1,
+          "sfx": "ink",
           "paths": [
-            { "d": "M-110 -170 Q-110 -210 -50 -210 L50 -210 Q110 -210 110 -170 L110 190 Q110 230 50 230 L-50 230 Q-110 230 -110 190 Z", "stroke": "navy", "fill": "#FFFFFF", "width": 7, "delay": 0, "dur": 0.7 },
-            { "d": "M-88 -158 L88 -158", "stroke": "navy", "width": 4, "delay": 0.4, "dur": 0.3 }
+            {
+              "d": "M-110 -170 Q-110 -210 -50 -210 L50 -210 Q110 -210 110 -170 L110 190 Q110 230 50 230 L-50 230 Q-110 230 -110 190 Z",
+              "stroke": "navy",
+              "fill": "#FFFFFF",
+              "width": 7,
+              "delay": 0,
+              "dur": 0.7
+            },
+            {
+              "d": "M-88 -158 L88 -158",
+              "stroke": "navy",
+              "width": 4,
+              "delay": 0.4,
+              "dur": 0.3
+            }
           ]
         },
         {
-          "type": "flow", "from": [0, -240], "to": [0, -430], "color": "orange",
-          "width": 7, "pulse": true, "at": 0.7, "dur": 0.6
+          "type": "flow",
+          "from": [
+            0,
+            -240
+          ],
+          "to": [
+            0,
+            -430
+          ],
+          "color": "orange",
+          "width": 7,
+          "pulse": true,
+          "at": 0.7,
+          "dur": 0.6
         },
         {
-          "type": "text", "text": "موبايلك بيبعت إشارة؟", "x": 0, "y": 380,
-          "at": 1.6, "fontSize": 52, "color": "navy"
+          "type": "text",
+          "text": "موبايلك بيبعت إشارة؟",
+          "x": 0,
+          "y": 380,
+          "at": 1.6,
+          "fontSize": 52,
+          "color": "navy"
         }
       ]
     },
@@ -37,13 +84,39 @@
       "duration": 2.4,
       "items": [
         {
-          "type": "svg", "x": 0, "y": -60, "at": 0.2, "sfx": "hit_soft",
-          "paths": [{ "d": "M-110 -110 L110 110 M110 -110 L-110 110", "stroke": "crimson", "width": 18, "delay": 0, "dur": 0.3 }]
+          "type": "svg",
+          "x": 0,
+          "y": -60,
+          "at": 0.2,
+          "sfx": "hit_soft",
+          "paths": [
+            {
+              "d": "M-110 -110 L110 110 M110 -110 L-110 110",
+              "stroke": "crimson",
+              "width": 18,
+              "delay": 0,
+              "dur": 0.3
+            }
+          ]
         },
         {
-          "type": "text", "text": "الحقيقة: ميعرفش إنك موجود", "x": 0, "y": 300,
-          "at": 0.7, "fontSize": 48, "color": "white",
-          "kf": [{ "t": 0.7, "y": 340 }, { "t": 1.4, "y": 300 }]
+          "type": "text",
+          "text": "الحقيقة: ميعرفش إنك موجود",
+          "x": 0,
+          "y": 300,
+          "at": 0.7,
+          "fontSize": 48,
+          "color": "white",
+          "kf": [
+            {
+              "t": 0.7,
+              "y": 340
+            },
+            {
+              "t": 1.4,
+              "y": 300
+            }
+          ]
         }
       ]
     }

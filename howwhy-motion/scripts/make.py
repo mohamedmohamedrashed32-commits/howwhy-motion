@@ -281,6 +281,34 @@ def contact_sheet(stills, out_png, cols=3):
         return None
 
 
+
+def launch_browser(pw):
+    """Launch Chromium: the bundled build if it is installed, else the system Chrome.
+
+    Playwright's bundled browser is not always downloaded (a fresh clone, a CI runner,
+    a server image). The skill only needs a Chromium that can run the render page, so
+    fall back to an installed Chrome instead of failing. Set HOWWHY_BROWSER=chrome or
+    =chromium to force one.
+    """
+    import os
+    want = os.environ.get("HOWWHY_BROWSER", "").strip().lower()
+    order = ["chromium", "chrome"]
+    if want in ("chrome", "chromium"):
+        order = [want]
+    errors = []
+    for kind in order:
+        try:
+            if kind == "chrome":
+                return pw.chromium.launch(channel="chrome")
+            return pw.chromium.launch()
+        except Exception as exc:  # bundled browser missing, no system chrome, etc.
+            errors.append(f"{kind}: {exc}")
+    raise SystemExit(
+        "could not start a browser for the render page:\n  " + "\n  ".join(errors) +
+        "\n\nInstall one: `playwright install chromium`, or a system Chrome, "
+        "or set HOWWHY_BROWSER=chrome."
+    )
+
 def build_html(p, engine_js, include_player=False):
     font_css = []
     for idx, f in enumerate(sorted(glob.glob(os.path.join(ROOT, "assets/fonts/*.ttf")))):
@@ -399,7 +427,7 @@ def main():
     html = build_html(p, engine_js, include_player=False)
     W, H = (1920, 1080) if p["format"] == "16:9" else (1080, 1920)
     with sync_playwright() as pw:
-        b = pw.chromium.launch()
+        b = launch_browser(pw)
         pg = b.new_page(viewport={"width": W, "height": H})
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))

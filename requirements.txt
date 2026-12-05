@@ -1,0 +1,6 @@
+# Versions the examples in this repository were checked with (5 Dec 2026, Python 3.10.12).
+# Nothing here is exotic: two numeric libraries, a TTS client, and an optional browser driver.
+numpy==2.2.6
+pillow==12.3.0
+edge-tts==7.4.2        # voice generation in make.py; needs internet, or supply your own clips
+playwright==1.65.3     # optional: only needed for rendering, and a system Chrome works instead
