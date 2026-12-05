@@ -1,8 +1,9 @@
 # howwhy-motion
 
-An open production playbook for short, narration-led **9:16 explainer videos**: drawing that happens frame
-by frame in front of the viewer, Arabic typography handled properly, designed sound, and a critique loop
-that rejects a film until the defects are gone.
+An open pipeline in two skills for short, narration-led **9:16 explainer videos**: **howwhy-script-prompt**
+turns a topic into a script, a beat plan and a production handoff, then **howwhy-motion** builds it into a
+film — drawing frame by frame in front of the viewer, Arabic typography handled properly, designed sound, and
+a critique loop that rejects the film until the defects are gone.
 
 Written for one channel — **"إزاي وليه؟ | How & Why"**, Egyptian Arabic explainers — and written so that any
 AI agent, or any person, can pick it up and work to the same standard without being told twice.
