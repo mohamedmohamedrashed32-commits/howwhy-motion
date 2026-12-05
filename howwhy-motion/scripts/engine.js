@@ -268,9 +268,9 @@ function setup(p) {
     if (s.eyebrow) {
       const eb = el('rect', { x: -160, y: -690, width: 320, height: 46, rx: 23, fill: C.orange }, titleGroup);
       addText(titleGroup, s.eyebrow, 26, C.white, -658, 290);
-      items.push({ g: titleGroup, x: 0, y: 0, at: st.start + 0.05, enter: 'rise', i: items.length, stIndex: i });
+      items.push({ g: titleGroup, x: 0, y: 0, at: st.start + 0.05, enter: 'rise', i: items.length, stIndex: i, baseOpacity: 1 });
     } else {
-      items.push({ g: titleGroup, x: 0, y: 0, at: st.start + 0.05, enter: 'rise', i: items.length, stIndex: i });
+      items.push({ g: titleGroup, x: 0, y: 0, at: st.start + 0.05, enter: 'rise', i: items.length, stIndex: i, baseOpacity: 1 });
     }
     if (s.title) {
       const bar = el('rect', { x: -420, y: -620, width: 840, height: 112, rx: 20, fill: st.dark ? C.navySoft : C.white, filter: 'url(#card-shadow)', stroke: st.dark ? C.sky : C.border, 'stroke-width': 2 }, titleGroup);

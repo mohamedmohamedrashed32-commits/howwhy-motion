@@ -31,7 +31,8 @@ from PIL import Image, ImageFilter
 
 # Thresholds, set from real frames (see references/16-frame-density.md for the calibration):
 INK_MIN = 0.030        # 3.0% of the safe zone is the least that reads as a composed frame
-DEAD_MAX = 0.40        # at most 40% of the safe-zone tiles may be empty
+SOLID_MIN = 0.020      # structural ink, hairlines eroded: the real subject and its parts
+DEAD_MAX = 0.30        # at most 30% of the safe-zone tiles may be empty (measured on structural ink)
 EDGE_MIN = 0.008       # 0.8% of pixels on an edge: below this the frame is a few flat shapes
 PATHS_MIN = 8          # custom path segments per beat
 SUPPORTS_MIN = 3       # separate elements per beat
@@ -62,19 +63,25 @@ def pixel_metrics(path):
     dist = np.abs(a - bg.reshape(1, 1, 3)).sum(axis=2)
     ink = float((dist > 36).mean())
 
+    # Structural ink: erode the ink mask by one pixel so hairline background texture (a floor grid,
+    # a ruled sheet) does not count as content. A grid must not be able to pass a sparse frame.
+    mask = (dist > 36).astype(np.uint8) * 255
+    eroded = np.asarray(Image.fromarray(mask).filter(ImageFilter.MinFilter(3))) > 127
+    solid = float(eroded.mean())
+
     th, tw = a.shape[0] // 9, a.shape[1] // 5
     dead = 0
     for r in range(9):
         for c in range(5):
-            tile = dist[r * th:(r + 1) * th, c * tw:(c + 1) * tw]
-            if tile.size and float((tile > 36).mean()) < 0.015:
+            tile = eroded[r * th:(r + 1) * th, c * tw:(c + 1) * tw]
+            if tile.size and float(tile.mean()) < 0.010:
                 dead += 1
     dead_share = dead / 45.0
 
     edges = np.asarray(im.convert("L").filter(ImageFilter.FIND_EDGES), dtype=np.int16)
     edges = edges[y0:y1, x0:x1]
     edge = float((edges > 24).mean())
-    return {"ink": ink, "dead": dead_share, "edge": edge}
+    return {"ink": ink, "solid": solid, "dead": dead_share, "edge": edge}
 
 
 def scene_metrics(p):
@@ -129,16 +136,19 @@ def main():
         if not files:
             raise SystemExit("no still_*.png in " + a.stills)
         if not a.quiet:
-            print("\n%2s  %6s  %6s  %6s  %s" % ("#", "ink", "dead", "edges", "file"))
+            print("\n%2s  %6s  %6s  %6s  %6s  %s" % ("#", "ink", "solid", "dead", "edges", "file"))
         for i, f in enumerate(files, 1):
             m = pixel_metrics(f)
             if not a.quiet:
-                print("%2d  %5.1f%%  %5.0f%%  %5.2f%%  %s"
-                      % (i, m["ink"] * 100, m["dead"] * 100, m["edge"] * 100, os.path.basename(f)))
+                print("%2d  %5.1f%%  %5.1f%%  %5.0f%%  %5.2f%%  %s"
+                      % (i, m["ink"] * 100, m["solid"] * 100, m["dead"] * 100, m["edge"] * 100, os.path.basename(f)))
             w = "still %d" % i
             if m["ink"] < INK_MIN:
                 findings.append("%s: ink covers %.1f%% of the safe zone (R40 wants at least %.1f%%)"
                                 % (w, m["ink"] * 100, INK_MIN * 100))
+            if m["solid"] < SOLID_MIN:
+                findings.append("%s: structural ink on %.1f%% of the safe zone (R40 wants %.1f%%: a grid or a hairline outline is not a drawing)"
+                                % (w, m["solid"] * 100, SOLID_MIN * 100))
             if m["dead"] > DEAD_MAX:
                 findings.append("%s: %.0f%% of the safe-zone tiles are empty (R40 allows at most %.0f%%)"
                                 % (w, m["dead"] * 100, DEAD_MAX * 100))

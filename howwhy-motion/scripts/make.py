@@ -154,6 +154,32 @@ def validate(p, base):
                             ".webp": "webp", ".png": "png"}.get(ext, "png")
                     x["src"] = f"data:image/{mime};base64," + base64.b64encode(open(f, "rb").read()).decode()
 
+    # R40: the frame has to be full. The structural half runs here so every check sees it; the pixel
+    # half needs rendered stills (scripts/frame_density.py --stills). A scene that sets
+    # "r40_strict": true is gated here too, which is how CI enforces R40 without a browser.
+    try:
+        import frame_density as _fd
+    except Exception:
+        _fd = None
+    if _fd is not None:
+        strict_r40 = bool(p.get("r40_strict"))
+        for row in _fd.scene_metrics(p):
+            probs = []
+            if row["paths"] < _fd.PATHS_MIN:
+                probs.append("station %d: %d drawn path segments (R40 wants %d)"
+                             % (row["station"], row["paths"], _fd.PATHS_MIN))
+            if row["items"] < _fd.SUPPORTS_MIN:
+                probs.append("station %d: %d elements (R40 wants %d)"
+                             % (row["station"], row["items"], _fd.SUPPORTS_MIN))
+            if row["icons"] > _fd.ICON_MAX:
+                probs.append("station %d: %d ready-made icons (R40 allows %d)"
+                             % (row["station"], row["icons"], _fd.ICON_MAX))
+            for m in probs:
+                if strict_r40:
+                    errs.append("R40 " + m)
+                else:
+                    print("note: R40 " + m, file=sys.stderr)
+
     if errs:
         raise SystemExit("FIX THESE:\n- " + "\n- ".join(errs))
 
@@ -457,11 +483,14 @@ def main():
             return pg.screenshot(**kw)
 
         if a.stills:
+            # Shoot the composed frame, not the exit fade: two thirds into the station, where the
+            # title, the drawing and the supporting elements are all on screen. A still taken at the
+            # station's tail measures the transition and reports a sparse frame the viewer never sits on.
             t = 0
             times = []
             for s in p["stations"]:
+                times.append(t + s["duration"] * 0.66)
                 t += s["duration"]
-                times.append(max(0.1, t - 0.35))
             times.append(max(0.1, total - 0.2))
             for i, x in enumerate(times, 1):
                 shot(x, path=os.path.join(a.o, f"still_{i:02}.png"))
