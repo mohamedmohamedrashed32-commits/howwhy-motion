@@ -76,7 +76,15 @@ function evalKF(kf, t, base) {
   while (i < pts.length - 1 && t > (pts[i + 1].t || 0)) i++;
   const a = pts[i], c = pts[i + 1];
   const span = Math.max((c.t || 0) - (a.t || 0), 1e-4);
-  const k = easeInOutCubic(clamp((t - (a.t || 0)) / span));
+  // per-segment easing: a keyframe may carry ease: 'in' | 'out' | 'linear' | 'inout'
+  // (default inout). A push transition needs both curves at once: the outgoing element
+  // accelerates away (ease in) while the incoming one decelerates into place (ease out).
+  const x = clamp((t - (a.t || 0)) / span);
+  const curve = c.ease || 'inout';
+  const k = curve === 'in' ? x * x * x
+          : curve === 'out' ? easeOutCubic(x)
+          : curve === 'linear' ? x
+          : easeInOutCubic(x);
   const out = { ...a };
   for (const key in c) {
     if (key === 't') continue;

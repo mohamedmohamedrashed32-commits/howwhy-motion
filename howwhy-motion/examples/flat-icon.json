@@ -1,0 +1,264 @@
+{
+ "lang": "ar",
+ "format": "9:16",
+ "speed": 1.0,
+ "show_captions": false,
+ "r40_strict": false,
+ "stations": [
+  {
+   "duration": 3.0,
+   "bg": "#F8FAFB",
+   "eyebrow": "المجال",
+   "title": "الماكينة بتنادي",
+   "say": "",
+   "items": [
+    {
+     "type": "svg",
+     "x": 0,
+     "y": 0,
+     "at": 0.1,
+     "paths": [
+      {
+       "d": "M-150 -110 L90 -110 Q110 -110 110 -90 L110 90 Q110 110 90 110 L-150 110 Q-170 110 -170 90 L-170 -90 Q-170 -110 -150 -110 Z",
+       "stroke": "#111820",
+       "width": 9,
+       "delay": 0.0,
+       "dur": 0.5,
+       "fill": "#ECF5FC",
+       "fillOpacity": 1.0
+      },
+      {
+       "d": "M-120 -60 L-40 -60 L-40 20 L-120 20 Z",
+       "stroke": "#FC6819",
+       "width": 8,
+       "delay": 0.1,
+       "dur": 0.4,
+       "fill": "#ECF5FC",
+       "fillOpacity": 1.0
+      },
+      {
+       "d": "M-120 55 L40 55",
+       "stroke": "#111820",
+       "width": 9,
+       "delay": 0.18,
+       "dur": 0.35
+      }
+     ],
+     "scale": 1.0,
+     "opacity": 1
+    },
+    {
+     "type": "svg",
+     "x": 0,
+     "y": 0,
+     "at": 0.25,
+     "paths": [
+      {
+       "d": "M-110 -170 L110 -170 Q130 -170 130 -150 L130 150 Q130 170 110 170 L-110 170 Q-130 170 -130 150 L-130 -150 Q-130 -170 -110 -170 Z",
+       "stroke": "#111820",
+       "width": 9,
+       "delay": 0.25,
+       "dur": 0.5,
+       "fill": "#ECF5FC",
+       "fillOpacity": 1.0
+      },
+      {
+       "d": "M-70 -70 L70 -70",
+       "stroke": "#111820",
+       "width": 8,
+       "delay": 0.34,
+       "dur": 0.3
+      },
+      {
+       "d": "M-70 -10 L30 -10",
+       "stroke": "#111820",
+       "width": 8,
+       "delay": 0.38,
+       "dur": 0.3
+      },
+      {
+       "d": "M-70 50 L70 50",
+       "stroke": "#111820",
+       "width": 8,
+       "delay": 0.42,
+       "dur": 0.3
+      }
+     ],
+     "scale": 1.0,
+     "opacity": 1
+    },
+    {
+     "type": "svg",
+     "x": 0,
+     "y": 0,
+     "at": 0.5,
+     "paths": [
+      {
+       "d": "M-60 120 Q0 40 60 120",
+       "stroke": "#09A3E8",
+       "width": 9,
+       "delay": 0.5,
+       "dur": 0.35
+      },
+      {
+       "d": "M-100 150 Q0 30 100 150",
+       "stroke": "#09A3E8",
+       "width": 9,
+       "delay": 0.56,
+       "dur": 0.35
+      },
+      {
+       "d": "M-140 180 Q0 20 140 180",
+       "stroke": "#09A3E8",
+       "width": 9,
+       "delay": 0.62,
+       "dur": 0.35
+      }
+     ],
+     "scale": 1.0,
+     "opacity": 1
+    },
+    {
+     "type": "text",
+     "text": "حواليك على طول",
+     "x": 0,
+     "y": 470,
+     "fontSize": 44,
+     "color": "#FC6819",
+     "at": 0.55,
+     "dir": "rtl",
+     "enter": "rise"
+    }
+   ]
+  },
+  {
+   "duration": 3.0,
+   "bg": "#F8FAFB",
+   "eyebrow": "المسافة",
+   "title": "أقل من ٢ سنتيمتر",
+   "say": "",
+   "items": [
+    {
+     "type": "svg",
+     "x": 0,
+     "y": 0,
+     "at": 0.1,
+     "paths": [
+      {
+       "d": "M-150 -110 L90 -110 Q110 -110 110 -90 L110 90 Q110 110 90 110 L-150 110 Q-170 110 -170 90 L-170 -90 Q-170 -110 -150 -110 Z",
+       "stroke": "#111820",
+       "width": 9,
+       "delay": 0.0,
+       "dur": 0.5,
+       "fill": "#ECF5FC",
+       "fillOpacity": 1.0
+      },
+      {
+       "d": "M-120 -60 L-40 -60 L-40 20 L-120 20 Z",
+       "stroke": "#FC6819",
+       "width": 8,
+       "delay": 0.1,
+       "dur": 0.4,
+       "fill": "#ECF5FC",
+       "fillOpacity": 1.0
+      },
+      {
+       "d": "M-120 55 L40 55",
+       "stroke": "#111820",
+       "width": 9,
+       "delay": 0.18,
+       "dur": 0.35
+      }
+     ],
+     "scale": 1.0,
+     "opacity": 1
+    },
+    {
+     "type": "svg",
+     "x": 0,
+     "y": 0,
+     "at": 0.1,
+     "paths": [
+      {
+       "d": "M-60 -60 L60 -60 L60 60 L-60 60 Z",
+       "stroke": "#111820",
+       "width": 9,
+       "delay": 0.1,
+       "dur": 0.4,
+       "fill": "#ECF5FC",
+       "fillOpacity": 1.0
+      }
+     ],
+     "scale": 1.0,
+     "opacity": 1
+    },
+    {
+     "type": "text",
+     "text": "2 cm",
+     "x": 0,
+     "y": -120,
+     "fontSize": 64,
+     "color": "#111820",
+     "at": 0.3,
+     "dir": "rtl",
+     "enter": "rise"
+    },
+    {
+     "type": "text",
+     "text": "لازم يبقى قريب",
+     "x": 0,
+     "y": 470,
+     "fontSize": 44,
+     "color": "#FC6819",
+     "at": 0.55,
+     "dir": "rtl",
+     "enter": "rise"
+    }
+   ]
+  },
+  {
+   "duration": 3.0,
+   "bg": "#F8FAFB",
+   "eyebrow": "الخلاصة",
+   "title": "إثبات هوية",
+   "say": "",
+   "items": [
+    {
+     "type": "svg",
+     "x": 0,
+     "y": 0,
+     "at": 0.1,
+     "paths": [
+      {
+       "d": "M0 -140 A140 140 0 1 1 -1 -140",
+       "stroke": "#FC6819",
+       "width": 10,
+       "delay": 0.1,
+       "dur": 0.6
+      },
+      {
+       "d": "M-70 0 L-15 55 L80 -50",
+       "stroke": "#09A3E8",
+       "width": 12,
+       "delay": 0.5,
+       "dur": 0.4
+      }
+     ],
+     "scale": 1.0,
+     "opacity": 1
+    },
+    {
+     "type": "text",
+     "text": "مش لمسة، هوية",
+     "x": 0,
+     "y": 470,
+     "fontSize": 44,
+     "color": "#FC6819",
+     "at": 0.55,
+     "dir": "rtl",
+     "enter": "rise"
+    }
+   ]
+  }
+ ]
+}

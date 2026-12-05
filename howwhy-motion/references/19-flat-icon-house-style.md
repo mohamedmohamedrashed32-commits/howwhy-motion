@@ -110,6 +110,39 @@ same shape both times. Inside the 0.63-0.87 s motion window there are two phases
   with the whole change inside 0.4 s** and the remaining time in the motion window is the
   incoming element finishing its deceleration.
 
+
+## The worked example: `examples/flat-icon-push.json`
+
+One station, 8 s, three drawings taking the frame in turn. It is the motion from the reference,
+reproduced on the engine:
+
+- one station, so the chip and the caption band are literally the same elements for the whole
+  clip; only the drawing group moves;
+- each group is two items (an `svg` drawing and its caption `text`) sharing one keyframe array,
+  so the drawing and its caption cannot drift apart;
+- keyframes, per group, with `BASE = -40`, `TRAVEL = 700` (36% of the 1920 frame height):
+
+| t | y | opacity | ease |
+|---|---|---|---|
+| 0 and t_in | BASE + TRAVEL | 0 | (holds below, invisible) |
+| t_in + 0.10 | BASE + TRAVEL | 1 | (visible while still below) |
+| t_in + 0.35 | BASE | 1 | `out` |
+| t_out | BASE | 1 | (holds) |
+| t_out + 0.25 | BASE - TRAVEL | 0 | `in` |
+
+- `t_in` is 2.55 s before `t_out`, so the incoming drawing starts rising while the outgoing one
+  is still leaving: at no frame is the area empty.
+- The caption does **not** travel. It fades in at its final position once the drawing lands
+  (`t_in + 0.30` to `t_in + 0.45`) and fades out before the drawing leaves (`t_out - 0.15` to
+  `t_out`). A caption that rides up with the drawing crosses the title chip, which reads as a
+  mistake.
+- The engine needed one change for this: keyframes carry `ease: 'in' | 'out' | 'linear' |
+  'inout'`, because a push needs both curves at the same time. `evalKF` used to force
+  ease-in-out on every segment, which is wrong for both halves of the reference's motion.
+
+Render: `python3 scripts/make.py examples/flat-icon-push.json -o out` (a silent cut; the example
+carries no voice track).
+
 ## Open measurement to finish
 
 - The bed's instrument and level relative to the voice: needs a spectral pass, not just RMS.
