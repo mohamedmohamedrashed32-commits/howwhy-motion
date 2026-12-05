@@ -6,6 +6,9 @@ browser. If you are an agent and you were pointed here, read this file first and
 
 ## Where the skill is
 
+- `howwhy-script-prompt/SKILL.md` — the writing half: the script, the runtime arithmetic, voice and sound
+  direction, the beat plan, and the handoff block. Its `references/handoff-to-motion.md` is the contract into
+  the scene schema, and it is not optional reading if you are converting a package into a film.
 - `howwhy-motion/SKILL.md` — the operating manual. 39 numbered rules, the pipeline, and the engine commands.
 - `howwhy-motion/references/` — 17 files the rules point into. Read the one a rule names, not all of them.
 - `howwhy-motion/scripts/` — the engine and the checkers you will run.
@@ -13,6 +16,9 @@ browser. If you are an agent and you were pointed here, read this file first and
 
 ## The shortest correct path
 
+0. Starting from a topic rather than a script? Run `howwhy-script-prompt` first: it produces the script, the
+   runtime, the beat plan and the handoff block, and it tells you what the motion environment can and cannot
+   draw. If the script already exists and is approved, start at step 1.
 1. Read `howwhy-motion/SKILL.md` §0 (reading order), §2 (the rules) and §3 (the pipeline gates).
 2. Read `howwhy-motion/references/02-beat-plan.md` before writing any code, and `01-directing-craft.md`
    before planning shots.

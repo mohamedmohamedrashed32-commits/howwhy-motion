@@ -12,6 +12,24 @@ AI agent, or any person, can pick it up and work to the same standard without be
 *Frames rendered by `scripts/make.py` from the demo scenes in `examples/`. Arabic shaping, the navy/orange
 identity and the caption system are the engine's, not a mockup.*
 
+## Two skills, three stages
+
+The repository is two skills that hand off to each other:
+
+```
+topic ─► howwhy-script-prompt ─► script, runtime, direction, handoff block ─► howwhy-motion ─► scene JSON ─► film
+```
+
+- [`howwhy-script-prompt/`](howwhy-script-prompt) writes the film: narration, an honest runtime, voice and
+  sound direction, a beat-by-beat visual plan, and a handoff block shaped like the scene file.
+- [`howwhy-motion/`](howwhy-motion) builds it: the SVG engine, the sound, the render, and the checkers that
+  decide whether it is finished.
+
+The contract between them is
+[`howwhy-script-prompt/references/handoff-to-motion.md`](howwhy-script-prompt/references/handoff-to-motion.md):
+field mapping, a worked conversion, and the three commands that prove it. Either skill works on its own;
+together they remove the step where a long prompt has to be translated into a scene file by hand.
+
 ## Licensing, in one line
 
 **Code is MIT** ([`LICENSE`](LICENSE)). **Writing is CC BY 4.0** ([`LICENSE-CONTENT`](LICENSE-CONTENT)).
@@ -32,6 +50,7 @@ to meet the standard.
 
 | Path | What it is |
 |---|---|
+| [`howwhy-script-prompt/SKILL.md`](howwhy-script-prompt/SKILL.md) | the writing half: the script, the runtime arithmetic, narration and sound direction, the handoff block, and the contract into the scene schema |
 | [`howwhy-motion/SKILL.md`](howwhy-motion/SKILL.md) | the operating manual: **39 numbered rules**, each with *what*, *why* and *how you check it*, the pipeline, and the engine commands |
 | [`howwhy-motion/references/`](howwhy-motion/references) | **17 reference files** — directing craft, beat planning, motion, sound, critique, assets, render checks, Arabic on screen, reference analysis, tooling, styles, pronunciation, shot design, verification, length, comprehension and metaphor, camera audit |
 | [`howwhy-motion/scripts/`](howwhy-motion/scripts) | the engine and the checkers: `make.py`, `engine.js`, `qa.py`, `music.py`, `sfx.py`, `analyze.py`, `claims_check.py`, `camera_audit.py` |

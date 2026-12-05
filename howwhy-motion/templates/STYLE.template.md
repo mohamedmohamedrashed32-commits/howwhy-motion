@@ -21,7 +21,7 @@ Source: <link or file> · studied with `scripts/analyze.py` on <date>
 | label | | | |
 
 ## Composition
-Margins: top / bottom / side (px). Safe zone: x 80–960, y 250–1570.
+Margins: top / bottom / side (px). Safe zone: x 80–900, y 250–1540 (the authority is `references/08-arabic-on-screen.md`; if the film may run as an ad, its stricter band wins).
 Anchor points, alignment rule (right-aligned for Arabic), one idea per frame.
 
 ## Recurring elements

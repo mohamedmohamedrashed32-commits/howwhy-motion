@@ -6,7 +6,8 @@ Read this if you are reusing the repository, or if you are wondering where a num
 
 - **Code** — `howwhy-motion/scripts/` (including `engine.js`), and any code inside the examples: **MIT**,
   full text in [`LICENSE`](LICENSE).
-- **Writing** — `SKILL.md`, everything under `howwhy-motion/references/`, the templates, the READMEs and this
+- **Writing** — both `SKILL.md` files (`howwhy-motion/` and `howwhy-script-prompt/`), everything under
+  `howwhy-motion/references/` and `howwhy-script-prompt/references/`, the templates, the READMEs and this
   notice: **Creative Commons Attribution 4.0 International (CC BY 4.0)**, summary in
   [`LICENSE-CONTENT`](LICENSE-CONTENT).
 - Both allow commercial use, modification and redistribution. The one condition either way is credit: keep
