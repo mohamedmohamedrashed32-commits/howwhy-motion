@@ -91,6 +91,29 @@ The browser is Playwright's bundled Chromium when it exists, otherwise an instal
 clipped samples, frozen frame runs longer than `--max-hold`, and writes a contact sheet. The judgement
 passes are in `references/05-critique-loop.md`.
 
+## The reference analyzer
+
+`analyze.py` is not a checker: it studies a video someone points at (the owner's "like this") and turns it
+into numbers the beat plan can copy. It needs **ffmpeg on PATH** and **numpy + pillow**, nothing else:
+ffmpeg does the decoding, frame grabbing and audio extraction, and pillow only draws the contact sheets
+and palette swatches. There is no OpenCV and no video library in the dependency list because nothing here
+decodes video in Python.
+
+```
+python3 scripts/analyze.py reference.mp4 --out analysis/ref
+```
+
+| Output | What it is |
+|---|---|
+| `report.md` | duration, fps, frame size, whether it has audio, scene-cut times, motion curve summary, palette, pace and sound density |
+| `sheets/` | contact sheets of the whole film, four columns, time-stamped |
+| `motion/` | horizontal strips through transitions, so movement can be read frame to frame |
+| `palette.png`, `palette.json` | the k-means palette of the film, with shares |
+| `audio.wav` | the extracted audio bed for loudness and cue work |
+
+What to read out of it, and the order to read it in, is in `references/09-reference-analysis.md`. The
+script reports; the director decides what to borrow.
+
 ## What is deliberately not here
 
 No timeline editor, no asset store, no cloud render, no model calls. Every dependency is either the
