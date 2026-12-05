@@ -279,7 +279,7 @@ Three things about this list, before you read it:
 | 0 Brief | `brief.md` — topic, takeaway, verbatim script, audience, length, must-have beats | script approved or supplied verbatim; never silently rewritten |
 | 1 Beat plan | `beatplan.md` — the per-second table, word budget, shot lengths, cue list | every second owned; length inside 30–45 s; rhythm check passed |
 | 2 Board | stills of the key frames + contact sheet | owner has seen them |
-| 3 Voice | approved tone, one clip per line, measured durations | tone approved; durations measured |
+| 3 Voice | approved tone, one clip per line, measured durations (`scripts/audio_import.py --dir lines/<lang>`) | tone approved; durations measured from the track being rendered, never hardcoded (R47, `20-language-tracks.md`) |
 | 4 Sound test | bed + cues + duck under one line, mastered | owner has heard it |
 | 5 Animatic | picture locked to the real clips, unpolished | sync and story work |
 | 6 Render | 1080×1920, 30 fps, H.264 + AAC, −14 LUFS | `qa.py` passes |
@@ -289,6 +289,7 @@ Three things about this list, before you read it:
 ## 4. Engine and commands
 
 ```bash
+python3 scripts/audio_import.py video.json --dir lines/en   # station timing from the track being rendered (R47)
 python3 scripts/make.py video.json --check            # validate structure, assets, fonts, timing
 python3 scripts/make.py video.json --beats             # the cut's beat map, second by second
 python3 scripts/make.py video.json --stills -o out     # key frames + contact sheet

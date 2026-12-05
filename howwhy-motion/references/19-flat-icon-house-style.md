@@ -53,7 +53,11 @@ on a large area is already off-style.
   per-element tick, whoosh or pen sound**: the sound design is voice + bed, nothing else.
 - The chip holds still for the whole beat. The caption holds still. Only the icon stack moves.
 - Element entry is one move per element, in the direction the idea flows (down for "what
-  happens", up for "power arrives"), landing in well under 0.4 s, then holding.
+  happens", up for "power arrives"). Measured at 30 fps, the centroid of the frame moves for
+  **0.63-0.87 s per entry** (windows at 0.27-0.93, 2.83-3.53, 5.57-6.20, 8.80-9.67,
+  10.93-11.57, 13.53-14.17, 16.03-16.70 s), with short 0.03-0.13 s micro-moves between them.
+  Then it holds: the last ~3 s of the film have an identical ink mass frame to frame, so the
+  close is a still frame, not a loop or a drift.
 
 ## Rules this adds (R41-R46)
 
@@ -72,7 +76,8 @@ adding more icons.
 below the lowest icon. It repeats the idea in fewer words than the voice.
 
 **R45 · Hold, then move once.** The chip and the caption do not animate. Each icon makes one
-move of its own, in the direction of the idea, under 0.4 s, and then holds.
+move of its own, in the direction of the idea, lasting 0.6-0.9 s, and then holds. Micro-moves of
+0.03-0.13 s are allowed as follow-through; a second full move is not.
 
 **R46 · Voice and a bed, nothing else.** No per-element SFX. The bed dips at beat boundaries
 and returns; that dip is the transition.
