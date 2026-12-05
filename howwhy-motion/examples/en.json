@@ -1,0 +1,50 @@
+{
+  "lang": "en",
+  "format": "9:16",
+  "voice_name": "en-US-AndrewNeural",
+  "voice_style": "Achird (friendly young male): energetic, lively, clear delivery",
+  "speed": 1.15,
+  "music": null,
+  "sfx_gain": 0.35,
+  "show_captions": true,
+  "stations": [
+    {
+      "eyebrow": "BEHIND THE SCENES",
+      "title": "How does AI actually think?",
+      "layout": "free",
+      "duration": 4.8,
+      "say": "When AI answers a hard question in one second, is it thinking—or doing something else?",
+      "items": [
+        {
+          "type": "svg",
+          "x": 0,
+          "y": -110,
+          "scale": 1.45,
+          "at": 0.3,
+          "enter": "draw",
+          "sfx": "ink",
+          "paths": [
+            { "d": "M-110 -55 C-110 -120 110 -120 110 -55 L110 40 C110 90 55 105 0 105 C-55 105 -110 90 -110 40 Z", "stroke": "navy", "fill": "#EFF6FF", "width": 6, "delay": 0, "dur": 0.7 },
+            { "d": "M-50 -15 A14 14 0 1 1 -49.9 -15 Z M50 -15 A14 14 0 1 1 50.1 -15 Z", "stroke": "sky", "fill": "sky", "width": 5, "delay": 0.4, "dur": 0.4 },
+            { "d": "M-40 42 Q0 65 40 42", "stroke": "orange", "width": 7, "delay": 0.7, "dur": 0.4 }
+          ],
+          "text": "Language Model",
+          "textY": 175
+        },
+        {
+          "type": "card",
+          "x": 0,
+          "y": 300,
+          "width": 640,
+          "height": 140,
+          "color": "orange",
+          "title": "THE SECRET",
+          "text": "Next-Word Probability Engine",
+          "at": 2.4,
+          "enter": "rise",
+          "sfx": "pulse"
+        }
+      ]
+    }
+  ]
+}

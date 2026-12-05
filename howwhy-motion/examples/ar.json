@@ -1,0 +1,231 @@
+{
+  "lang": "ar",
+  "format": "9:16",
+  "voice_name": "ar-EG-ShakirNeural",
+  "voice_style": "Puck-style Egyptian Arabic: curious, smart, natural, fast and clear, crisp English tech terms, no exaggeration",
+  "speed": 1.18,
+  "music": null,
+  "sfx_gain": 0.35,
+  "show_captions": true,
+  "stations": [
+    {
+      "eyebrow": "سر من الكواليس",
+      "title": "الـ AI بيفكر زينا فعلًا؟",
+      "layout": "free",
+      "duration": 5.0,
+      "say": "لما بتسأل الـ AI سؤال صعب ويرد عليك في ثانية... هو فعلًا بيفكر، ولا بيعمل لعبة تانية خالص؟",
+      "items": [
+        {
+          "type": "svg",
+          "x": 0,
+          "y": -130,
+          "scale": 1.5,
+          "at": 0.25,
+          "enter": "draw",
+          "sfx": "ink",
+          "paths": [
+            { "d": "M-120 -60 C-120 -130 120 -130 120 -60 L120 40 C120 95 60 110 0 110 C-60 110 -120 95 -120 40 Z", "stroke": "navy", "fill": "#EFF6FF", "width": 6, "delay": 0, "dur": 0.7 },
+            { "d": "M-55 -20 A16 16 0 1 1 -54.9 -20 Z", "stroke": "sky", "fill": "sky", "width": 5, "delay": 0.35, "dur": 0.4 },
+            { "d": "M55 -20 A16 16 0 1 1 55.1 -20 Z", "stroke": "sky", "fill": "sky", "width": 5, "delay": 0.45, "dur": 0.4 },
+            { "d": "M-45 45 Q0 70 45 45", "stroke": "orange", "width": 7, "delay": 0.65, "dur": 0.45 },
+            { "d": "M0 -112 L0 -155 M-14 -165 A14 14 0 1 1 14 -165 A14 14 0 1 1 -14 -165", "stroke": "orange", "fill": "orange", "width": 5, "delay": 0.85, "dur": 0.4 }
+          ],
+          "text": "نموذج لغوي (LLM)",
+          "textY": 185,
+          "dimAt": 2.8
+        },
+        {
+          "type": "card",
+          "x": -220,
+          "y": 310,
+          "width": 380,
+          "height": 150,
+          "color": "crimson",
+          "title": "الافتراض الشائع",
+          "text": "عقل بشري بيفهم",
+          "at": 2.3,
+          "enter": "slide_right",
+          "mark": "cross",
+          "sfx": "hit_soft"
+        },
+        {
+          "type": "card",
+          "x": 220,
+          "y": 310,
+          "width": 380,
+          "height": 150,
+          "color": "teal",
+          "title": "الحقيقة الهندسية",
+          "text": "محرك احتمالات ذكي",
+          "at": 3.4,
+          "enter": "slide_left",
+          "sfx": "pulse"
+        }
+      ]
+    },
+    {
+      "eyebrow": "الخطوة الأولى",
+      "title": "بيقرأ ملايين النصوص",
+      "layout": "free",
+      "duration": 5.5,
+      "say": "في الأول، الموديل بيتدرب على مليارات الجمل من الكتب والمواقع، عشان يلقط أنماط اللغة.",
+      "items": [
+        {
+          "type": "card",
+          "x": -270,
+          "y": -230,
+          "width": 320,
+          "height": 120,
+          "color": "sky",
+          "text": "كتب وأبحاث",
+          "at": 0.4,
+          "enter": "rise"
+        },
+        {
+          "type": "card",
+          "x": -270,
+          "y": -60,
+          "width": 320,
+          "height": 120,
+          "color": "teal",
+          "text": "مقالات ومواقع",
+          "at": 0.8,
+          "enter": "rise"
+        },
+        {
+          "type": "card",
+          "x": -270,
+          "y": 110,
+          "width": 320,
+          "height": 120,
+          "color": "orange",
+          "text": "أكواد وحوارات",
+          "at": 1.2,
+          "enter": "rise"
+        },
+        {
+          "type": "flow",
+          "from": [-95, -230],
+          "to": [145, -60],
+          "bendY": -40,
+          "color": "sky",
+          "pulse": true,
+          "at": 1.5
+        },
+        {
+          "type": "flow",
+          "from": [-95, -60],
+          "to": [145, -60],
+          "bendY": 0,
+          "color": "teal",
+          "pulse": true,
+          "at": 1.7
+        },
+        {
+          "type": "flow",
+          "from": [-95, 110],
+          "to": [145, -60],
+          "bendY": 40,
+          "color": "orange",
+          "pulse": true,
+          "at": 1.9
+        },
+        {
+          "type": "svg",
+          "x": 270,
+          "y": -60,
+          "scale": 1.25,
+          "at": 1.4,
+          "enter": "draw",
+          "sfx": "reveal",
+          "paths": [
+            { "d": "M-85 -90 L85 -90 L85 90 L-85 90 Z", "stroke": "navy", "fill": "#0F1B33", "width": 6, "delay": 0, "dur": 0.6 },
+            { "d": "M-45 -45 L45 -45 L45 45 L-45 45 Z", "stroke": "sky", "fill": "#1E2D4D", "width": 5, "delay": 0.3, "dur": 0.5 },
+            { "d": "M0 -18 L0 18 M-18 0 L18 0", "stroke": "orange", "width": 6, "delay": 0.6, "dur": 0.4 }
+          ],
+          "text": "الشبكة العصبية",
+          "textY": 165
+        },
+        {
+          "type": "number",
+          "x": 0,
+          "y": 310,
+          "from": 0,
+          "to": 1000,
+          "suffix": "B+",
+          "label": "كلمة ومثال للتدريب",
+          "color": "orange",
+          "at": 2.9,
+          "enter": "pop",
+          "sfx": "pulse"
+        }
+      ]
+    },
+    {
+      "eyebrow": "سر التوقع",
+      "title": "إزاي بيختار الكلمة الجاية؟",
+      "layout": "free",
+      "duration": 6.0,
+      "bg": "navy",
+      "say": "لما تكتبله: السما لونها... مش بيفكر، ده بيحسب نسبة احتمال كل كلمة، ويختار الأعلى!",
+      "items": [
+        {
+          "type": "card",
+          "x": 0,
+          "y": -290,
+          "width": 700,
+          "height": 130,
+          "color": "sky",
+          "title": "بداية الجملة (Prompt)",
+          "text": "«السما لونها ...»",
+          "at": 0.3,
+          "enter": "rise",
+          "sfx": "pulse"
+        },
+        {
+          "type": "meter",
+          "x": 0,
+          "y": -50,
+          "label": "أزرق",
+          "value": 89,
+          "color": "sky",
+          "at": 1.6,
+          "enter": "fade",
+          "sfx": "chime"
+        },
+        {
+          "type": "meter",
+          "x": 0,
+          "y": 115,
+          "label": "صافي",
+          "value": 7,
+          "color": "teal",
+          "at": 2.2,
+          "enter": "fade"
+        },
+        {
+          "type": "meter",
+          "x": 0,
+          "y": 280,
+          "label": "رمادي",
+          "value": 4,
+          "color": "muted",
+          "at": 2.7,
+          "enter": "fade"
+        },
+        {
+          "type": "card",
+          "x": 0,
+          "y": 430,
+          "width": 520,
+          "height": 110,
+          "color": "orange",
+          "text": "النتيجة: أزرق (89%)",
+          "at": 3.8,
+          "enter": "slam",
+          "sfx": "resolve"
+        }
+      ]
+    }
+  ]
+}

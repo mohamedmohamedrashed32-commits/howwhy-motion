@@ -1,0 +1,15 @@
+{
+  "_note": "Approved readings for one film. spoken = what the voice says, display = what is on screen. Copy into the project and extend it; never invent an Arabic spelling without checking how Egyptians say the term.",
+  "voice": { "base": "Puck", "language": "ar-EG", "speed": 1.0 },
+  "terms": [
+    { "display": "GPS", "spoken": "جي بي إس", "note": "initialism, letters not a word" },
+    { "display": "NASA", "spoken": "ناسا", "note": "acronym, said as a word" },
+    { "display": "km/s", "spoken": "كيلومتر في الثانية", "note": "never 'كيلومتر سلاش ثانية'" },
+    { "display": "0.067 s", "spoken": "سبعة وستين مللي ثانية", "note": "converted to a human unit, not read as a decimal" },
+    { "display": "1 µs", "spoken": "ميكروثانية واحدة", "note": "" }
+  ],
+  "diacritics": [
+    { "word": "مَدَار", "note": "orbit" },
+    { "word": "تَرَدُّد", "note": "frequency" }
+  ]
+}
