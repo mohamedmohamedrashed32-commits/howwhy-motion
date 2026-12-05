@@ -1,3 +1,9 @@
+# Which licence covers what
+
+- The code in this repository (the scripts in `howwhy-motion/scripts/`, the engine, and any code in the examples) is MIT licensed. The full text is in `LICENSE`.
+- The written material (SKILL.md, everything under `howwhy-motion/references/`, the templates, the examples' text, and the READMEs) is licensed under Creative Commons Attribution 4.0 International. The summary is in `LICENSE-CONTENT`.
+- Both allow commercial use. The one condition either way is credit: keep the attribution here and say where the work came from.
+
 # Attribution
 
 This repository contains work adapted from other projects. The obligations below apply whatever licence the owner chooses for the rest.
