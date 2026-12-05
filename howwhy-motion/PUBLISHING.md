@@ -29,7 +29,7 @@ A production playbook for short, narration-led 9:16 explainer videos: custom vec
 frame by frame, Arabic typography rules, designed sound, and a critique loop that rejects
 anything that is not clean. Written so an AI agent can pick it up and follow it.
 
-- SKILL.md: 39 numbered rules, each with what / why / how to check
+- SKILL.md: 40 numbered rules, each with what / why / how to check
 - references/: 17 files, from directing craft to pronunciation to camera audit
 - scripts/: render, QA, music, SFX, reference analysis
 - templates/: style bible, critique scorecard, claims ledger, pronunciation dictionary

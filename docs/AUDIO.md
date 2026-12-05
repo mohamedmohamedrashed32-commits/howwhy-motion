@@ -4,7 +4,8 @@ This build has **no text-to-speech**. Nothing here calls a voice provider, and n
 an account, a key or a network connection to make a voice.
 
 You choose the voice, you record or generate the read with whatever tool you trust, and you hand the
-clips to the build. The build measures them and everything downstream is timed from that measurement.
+clips to the build. The owner's current pick is **Google Gemini's Puck**, and the voice step in `SKILL.md`
+(R19) points there; a provider that is banned stays banned, and this build never calls one itself. The build measures them and everything downstream is timed from that measurement.
 
 ## The contract
 

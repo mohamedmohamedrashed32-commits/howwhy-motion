@@ -13,7 +13,7 @@ make a video about it. Here is the whole route, so you do not have to guess.
 | Skill | What it does | Start at |
 |---|---|---|
 | `howwhy-script-prompt/` | Turns a topic, a rough idea or research notes into a narration script, an honest runtime, voice and sound direction, a beat-by-beat visual plan, and a handoff block shaped like the scene file. | `howwhy-script-prompt/SKILL.md` |
-| `howwhy-motion/` | Builds the film: a frame-by-frame SVG engine rendered in a browser, synthesised sound, a measured QA pass, and a critique loop. 39 numbered rules. | `howwhy-motion/SKILL.md` |
+| `howwhy-motion/` | Builds the film: a frame-by-frame SVG engine rendered in a browser, synthesised sound, a measured QA pass, and a critique loop. 40 numbered rules. | `howwhy-motion/SKILL.md` |
 
 Neither skill needs the other to be useful — a script can be written for a human editor, and a scene can be
 built from an approved script — but the route above is the one this repository is built around.
@@ -37,7 +37,7 @@ is not optional: skipping it is how a good plan becomes a slideshow.
 ## Where everything is
 
 - `howwhy-script-prompt/SKILL.md` — the writing half, plus its `references/`.
-- `howwhy-motion/SKILL.md` — the operating manual: 39 numbered rules, the pipeline, the engine commands.
+- `howwhy-motion/SKILL.md` — the operating manual: 40 numbered rules, the pipeline, the engine commands.
 - `howwhy-motion/references/` — 17 files the rules point into. Read the one a rule names, not all of them.
 - `howwhy-motion/scripts/` — the engine, the checkers, and `audio_import.py`: the build makes no voice of its own, you import a ready read and it measures the timing from it (`docs/AUDIO.md`).
 - `howwhy-motion/templates/` — the four documents every project starts from.

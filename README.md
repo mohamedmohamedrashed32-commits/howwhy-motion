@@ -52,7 +52,7 @@ to meet the standard.
 | Path | What it is |
 |---|---|
 | [`howwhy-script-prompt/SKILL.md`](howwhy-script-prompt/SKILL.md) | the writing half: the script, the runtime arithmetic, narration and sound direction, the handoff block, and the contract into the scene schema |
-| [`howwhy-motion/SKILL.md`](howwhy-motion/SKILL.md) | the operating manual: **39 numbered rules**, each with *what*, *why* and *how you check it*, the pipeline, and the engine commands |
+| [`howwhy-motion/SKILL.md`](howwhy-motion/SKILL.md) | the operating manual: **40 numbered rules**, each with *what*, *why* and *how you check it*, the pipeline, and the engine commands |
 | [`howwhy-motion/references/`](howwhy-motion/references) | **17 reference files** — directing craft, beat planning, motion, sound, critique, assets, render checks, Arabic on screen, reference analysis, tooling, styles, pronunciation, shot design, verification, length, comprehension and metaphor, camera audit |
 | [`howwhy-motion/scripts/`](howwhy-motion/scripts) | the engine and the checkers: `make.py`, `engine.js`, `audio_import.py`, `qa.py`, `music.py`, `sfx.py`, `analyze.py`, `claims_check.py`, `camera_audit.py` |
 | [`howwhy-motion/templates/`](howwhy-motion/templates) | the four documents every project starts from |

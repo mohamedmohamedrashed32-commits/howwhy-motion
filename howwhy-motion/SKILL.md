@@ -267,6 +267,11 @@ Three things about this list, before you read it:
 *Why:* "I watched it and it is clear" is not a test, and the owner is the approval, not the test, because he already knows what the film is trying to say. Fixed questions with fixed scoring are the closest a quality gate gets to a measurement.
 *Check:* `critique/comprehension.md` holds the answers, the score and the verdict for every version, and no version is delivered on a fail. The questions, the scoring and the fix for each failure type: `16-comprehension-and-metaphor.md` §1.
 
+**R40. The frame is full, drawn, and supported.**
+*What:* every beat draws a frame, not a placeholder. At least 8 drawn path segments of its own; a ready-made icon is never the drawing (at most 2 per beat, and never the only drawing); at least 3 separate elements, so the subject has context; on the rendered still at least 3.0% ink in the safe zone; and at most 40% of a 5x9 tile grid of the safe zone may be empty, with at least 0.8% of pixels on an edge.
+*Why:* a film passed every other gate and the owner's verdict was "مش حلو خالص". Measured, its beats were 42-67% empty tiles with 0-7 drawn segments: one object in white space. Density is what makes a beat read as motion graphics instead of a slide, and it is the difference between a whiteboard and a slide deck.
+*Check:* `python3 scripts/frame_density.py scene.json --stills out/stills --strict` prints the numbers per beat and per still and exits 1 on any finding. Without `--stills` it runs the structural half, which needs no browser and is what CI runs. The thresholds and the calibration table: `18-frame-density.md`.
+
 ## 3. The pipeline
 
 | Stage | Output | Gate before the next stage |
@@ -315,7 +320,7 @@ Do this literally, in order:
 6. After the render: run `qa.py`, run the six critique passes (R20), write `critique/vN.md`, fix, repeat.
 7. Lock the spoken text and verify the read (R29) before you time anything to it.
 8. Ask Gemini, ChatGPT and Claude for a second opinion (R22), verify their facts, record the outcome.
-9. Run the three reviews, the metaphor mapping check (R38) and the comprehension gate (R39).
+9. Run the three reviews, the metaphor mapping check (R38), the comprehension gate (R39) and the frame-density gate (R40).
 10. Deliver with an honest note of what was used and what was substituted (R26). Do not upload (R24).
 
 If any of these steps would be skipped for speed, that is the failure mode this skill exists to prevent.
