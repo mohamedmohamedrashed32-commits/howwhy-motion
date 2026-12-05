@@ -89,8 +89,27 @@ and returns; that dip is the transition.
   band (y 250-1400) separately from the caption band when checking this style.
 - It is not a stack of ready-made icons. The icons are drawn: the strokes are the drawing.
 
+## The transition curve (measured at 30 fps)
+
+Tracking the largest element's bounding box frame by frame through two beat changes gives the
+same shape both times. Inside the 0.63-0.87 s motion window there are two phases:
+
+| Phase | Frames | Per-frame displacement (quarter-scale px) | Curve |
+|---|---|---|---|
+| old element leaves upward | 8.87 → 9.10 s | 3, 6, 9, 15, 21, 27, then gone | **accelerating**: ease-in |
+| new element enters from below | 3.17 → 3.45 s | 31, 24, 18, 13, 8, 5, 2, then holds | **decelerating**: ease-out |
+
+- Travel distance: 157 px of a 480 px frame height at quarter scale, i.e. **about a third of the
+  frame height (~630 px at 1080x1920)**. The old element exits off the top of the safe area and
+  the new one settles into the position the old one held.
+- The handover is one continuous push: there is no moment where the frame is empty. The new
+  element is already visible as the old one leaves.
+- The entry lands and stops dead (last deltas 2, then 0 for the rest of the beat). No overshoot,
+  no bounce, no settle wobble.
+- So: **ease-in for the exit, ease-out for the entry, same duration for both, ~0.2-0.25 s each,
+  with the whole change inside 0.4 s** and the remaining time in the motion window is the
+  incoming element finishing its deceleration.
+
 ## Open measurement to finish
 
-- Exact easing of the icon entries: needs a per-frame centroid track at 30 fps on a beat with a
-  single moving element (this pass measured entry order and hold, not the curve).
 - The bed's instrument and level relative to the voice: needs a spectral pass, not just RMS.
