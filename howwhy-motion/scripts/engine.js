@@ -269,6 +269,7 @@ function setup(p) {
     }
 
     const g = el('g', { transform: `translate(${st.x} ${st.y})` }, world);
+    st.g = g;   // kept so render() can show only the active station
 
     // Optional studio chapter eyebrow + main title
     const titleGroup = el('g', {}, g);
@@ -276,9 +277,9 @@ function setup(p) {
     if (s.eyebrow) {
       const eb = el('rect', { x: -160, y: -690, width: 320, height: 46, rx: 23, fill: C.orange }, titleGroup);
       addText(titleGroup, s.eyebrow, 26, C.white, -658, 290);
-      items.push({ g: titleGroup, x: 0, y: 0, at: st.start + 0.05, enter: 'rise', i: items.length, stIndex: i, baseOpacity: 1 });
+      items.push({ g: titleGroup, x: 0, y: 0, at: Math.max(0, st.start - 0.5), enter: 'rise', i: items.length, stIndex: i, baseOpacity: 1 });
     } else {
-      items.push({ g: titleGroup, x: 0, y: 0, at: st.start + 0.05, enter: 'rise', i: items.length, stIndex: i, baseOpacity: 1 });
+      items.push({ g: titleGroup, x: 0, y: 0, at: Math.max(0, st.start - 0.5), enter: 'rise', i: items.length, stIndex: i, baseOpacity: 1 });
     }
     if (s.title) {
       const bar = el('rect', { x: -420, y: -620, width: 840, height: 112, rx: 20, fill: st.dark ? C.navySoft : C.white, filter: 'url(#card-shadow)', stroke: st.dark ? C.sky : C.border, 'stroke-width': 2 }, titleGroup);
@@ -517,6 +518,9 @@ function render(t) {
   // Update background tint smoothly per active station
   let activeIdx = stations.findIndex((s) => t < s.end);
   if (activeIdx < 0) activeIdx = stations.length - 1;
+  // Only the active station is on screen: stations share one frame position, so
+  // anything left visible would stack on top of the beat being watched.
+  stations.forEach((s, k) => { if (s.g) s.g.style.display = k === activeIdx ? '' : 'none'; });
   if (stations[activeIdx]) {
     const st = stations[activeIdx];
     const sinceStart = t - st.start;
