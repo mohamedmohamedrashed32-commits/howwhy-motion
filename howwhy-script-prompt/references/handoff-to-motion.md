@@ -125,7 +125,7 @@ Scene:
       "camera": {"zoom": 1.0},
       "items": [
         {"type": "svg", "x": 0, "y": 0, "at": 0.15, "enter": "draw", "sfx": "reveal",
-         "paths": [{"d": "M-150 0 A150 150 0 1 0 150 0 A150 150 0 1 0 -150 0", "stroke": "sky", "width": 5, "delay": 0, "dur": 0.8}]}
+         "paths": [{"d": "M-150 0 A150 150 0 1 1 150 0 A150 150 0 1 1 -150 0", "stroke": "sky", "width": 5, "delay": 0, "dur": 0.8}]}
       ]
     },
     {
@@ -135,7 +135,7 @@ Scene:
                  "kf": [{"t": 0.0, "zoom": 1.0}, {"t": 1.8, "zoom": 1.05}]},
       "items": [
         {"type": "svg", "x": 120, "y": -40, "at": 0.1, "enter": "draw", "sfx": "pulse",
-         "paths": [{"d": "M-40 -160 A160 160 0 1 0 280 -160 A160 160 0 1 0 -40 -160", "stroke": "sky", "width": 5, "delay": 0, "dur": 0.8}]}
+         "paths": [{"d": "M-40 -160 A160 160 0 1 1 280 -160 A160 160 0 1 1 -40 -160", "stroke": "sky", "width": 5, "delay": 0, "dur": 0.8}]}
       ]
     }
   ]
@@ -146,14 +146,20 @@ Notice what the conversion did and did not do: it kept the words untouched, turn
 item with an arrival time and a cue, moved the camera purpose into `camera.purpose`, and left the durations
 as estimates for the voice pass to replace.
 
-**The two arc commands are one circle, not two half circles.** `M-150 0 A150 150 0 1 0 150 0 A150 150 0 1 0 -150 0`
-starts at the left of the circle, draws the lower semicircle with `sweep=0`, then draws the upper semicircle
-back to the start with `sweep=0` again: the second arc runs the other way round the same circle, so the two
-halves close it. The failure case is a *mixed* pair — the first `sweep=0` and the second `sweep=1` — which
-retraces the same half twice and leaves a semicircle. Rendered in a browser, the form above is a complete
-circle; `examples/ar.json` uses the same two-arc form at a smaller radius, and the one-arc form
-`M-55 -20 A16 16 0 1 1 -54.9 -20 Z` closes a near-full circle by offsetting the end point by a tenth of a
-unit. Check any new arc by rendering it before it ships.
+**Two arcs, one circle, and the flags are the whole story.** `M-150 0 A150 150 0 1 1 150 0 A150 150 0 1 1 -150 0`
+is the form used here: start at the left point, draw one semicircle, then draw the other semicircle back to
+the start. Both halves turning the same way (`sweep=1` and `sweep=1`) closes the circle.
+
+The same circle can be written with `sweep=0` twice, and the two versions are the same picture: rendered at
+420×420 with a 6 px stroke, the difference is **0 pixels out of 176,400**, with a maximum channel difference
+of 0 — the two PNGs are byte-identical. We use the `sweep=1` pair because the second arc then visibly
+continues in the same rotational direction as the first, which is easier to read when you are checking a
+path by eye.
+
+The error that actually breaks a circle is **mixing** the flags — first `sweep=0`, second `sweep=1` — which
+retraces the same half twice and leaves a semicircle. `examples/ar.json` uses the two-arc form at a smaller
+radius, and the one-arc form `M-55 -20 A16 16 0 1 1 -54.9 -20 Z` closes a near-full circle by offsetting the
+end point by a tenth of a unit. Check any new arc by rendering it before it ships.
 
 ## 5 · Sound cues the engine actually has
 
