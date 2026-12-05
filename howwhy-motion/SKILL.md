@@ -299,7 +299,7 @@ python3 scripts/camera_audit.py video.json                      # camera finding
 python3 scripts/camera_audit.py video.json --strict             # exit 1 on any finding
 ```
 
-The scene format is in `02-beat-plan.md`. Item types: `svg`, `scene`, `flow`, `meter`, `number`, `card`, `image`, `text`, `icon`, `word`, `bubble`. Per-item `kf` keyframes give continuous motion; `at` gives voice sync; `sfx` fires a cue on arrival; `dimAt` recedes an element; `mark` adds a hand-drawn circle or cross.
+The scene format is in `02-beat-plan.md`. Item types: `svg`, `scene`, `flow`, `meter`, `number`, `card`, `image`, `text`, `icon`, `word`, `bubble`. Per-item `kf` keyframes give continuous motion; `at` gives voice sync; `sfx` fires a cue on arrival; `dimAt` recedes an element; `mark` adds a hand-drawn circle or cross. The approved cue set and the event each cue is for are in `references/04-sound-design.md` Appendix A, which is the only place that list exists; `scripts/sfx.py` holds the engine's full inventory, and `make.py --check` rejects a name the engine does not have.
 
 When the built-in engine is not enough — a morph, a 3D flip, a particle system — read `10-tooling-landscape.md` before adding a dependency. The default answer is to draw it in SVG; the second answer is a named library with a licence you can live with.
 

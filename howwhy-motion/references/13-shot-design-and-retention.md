@@ -56,6 +56,12 @@ Every camera move states a spatial relationship. If it states nothing, cut it.
 
 One move per beat. Two moves in one beat means neither reads.
 
+The grammar above is checkable, so check it before the first full render (**R37**):
+`python3 scripts/camera_audit.py scene.json --strict`. It fails more than one move in a beat, a zoom past
+1.6× inside a beat, a pan faster than 600 px/s, any move during a beat that is only a number or a line of
+text being read, and any move with no stated purpose. Fix the scene, or record the finding in
+`critique/camera-vN.md` as a controlled exception with its reason. Thresholds: `17-camera-audit.md`.
+
 ## 5 · Eye path
 
 In a vertical frame the eye enters near the centre-top and falls. Decide three things before you animate:

@@ -63,6 +63,16 @@ Per the owner's rule, a bed + SFX test under one line of voice goes to him befor
 
 ## Appendix A — the cue-to-event map
 
+This appendix is the **single source** for which cue a film may use and what each one is for. The engine's
+full inventory is `scripts/sfx.py` (38 sounds, including the ones this skill bans); the approved palette is
+the set named below, and everything else in the engine is out of bounds unless the brief names it. A cue the
+engine does not have at all fails `make.py --check`; a cue in the engine but outside this palette passes that
+check and still sounds wrong, which is why the palette lives here and not in a checklist.
+
+Approved palette: `reveal`, `hit_soft`, `sweep`, `pulse`, `resolve`, `chime`, `ink`, `transition`, `pop`,
+`whoosh`, `slide`, `boom`, `tick`, `riser`, `click`, `zap`, `success`, `error`, `camera`, `magic`.
+Banned outright by R14: `pen`, `paper`, `scratch`, `typing` — no pen, marker or typewriter sounds anywhere.
+
 | On screen | Sound |
 |---|---|
 | a small text or element appears | `pulse` or a soft tick |

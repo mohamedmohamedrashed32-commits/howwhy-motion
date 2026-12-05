@@ -97,6 +97,12 @@ Severity: **blocker** (breaks understanding or looks broken), **major** (reads c
 
 Before delivery, describe the film to yourself in three sentences without looking at the beat plan. Then check: does the film actually say that? If the description is better than the film, the film is not done.
 
+That self-test is not the gate. The gate is **R39**: one viewer who has not seen the brief, one phone-sized
+viewing, then five fixed questions asked in order, plus the ten-second "what is this film about" question.
+Pass is four passes and zero fails, any fail names the beat that carried it, and the answers go in
+`critique/comprehension.md` verbatim. The owner is not the test subject — he already knows what the film is
+trying to say. Questions, scoring and the fix for each failure type: `16-comprehension-and-metaphor.md` §1.
+
 ## The ten defects that most often survive
 
 1. Hook explains the topic instead of provoking a question.

@@ -15,10 +15,17 @@ One film is four files in its own project folder (motion rule R2: every film is 
 | `scene.json` | the motion director, from your handoff block | everything the engine draws, says and sounds |
 | `CLAIMS.md` | you start it, the motion director finishes it | every number on screen or in the voice, with status and source |
 | `pronunciation.json` | you start it | the spoken form of every risky word, term and number |
-| `beatplan.md` | the motion director | the per-second table and the viewer-knowledge table |
+| `beatplan.md` | the motion director, from your scene map | the per-second table and the viewer-knowledge table, in seconds |
 
 Your package feeds the first three. If a number is in the script and not in the claims table, the film
 stops at the claims check — so put the numbers in the handoff with their status, not just in the prose.
+
+**Who writes what, and where the boundary is.** You deliver a *scene map*: one row per beat carrying the
+words, the focal point, the action, the camera intent and the cue — the shape in §3, no seconds. The motion
+director turns that map into the per-second `beatplan.md` and the `scene.json` stations: only they hold the
+measured clip lengths, the frame budget and the engine's limits, so the seconds and the item timings are
+theirs to set. You never write a per-second table, and they never rewrite your words. If a beat cannot be
+built as written, the motion director comes back with the constraint that blocks it, not with a new script.
 
 ## 2 · Field mapping: beat → station
 
@@ -95,12 +102,12 @@ Handoff:
 
 ```json
 {"beats_detail": [
-  {"beat": 1, "say": "قمر واحد يحطك على سطح كورة.",
-   "focal": "the sphere around the phone", "action": "the sphere outline draws, then fills",
-   "camera": "hold", "sound": "reveal on the sphere", "hold": 0.6, "claims": []},
-  {"beat": 2, "say": "قمر تاني يضيقها لدايرة.",
-   "focal": "the intersection ring", "action": "a second sphere draws, the ring between them lands",
-   "camera": "push", "cameraPurpose": "push in as the ring appears: the ring is the new information",
+  {"beat": 1, "say": "العدسة بتحوّل الضوء كله في نقطة واحدة.",
+   "focal": "the lens outline", "action": "the lens draws as a circle, then takes a soft fill",
+   "camera": "hold", "sound": "reveal on the lens", "hold": 0.6, "claims": []},
+  {"beat": 2, "say": "وكل ما تقرّب، النقطة تصغر.",
+   "focal": "the point the lens closes on", "action": "a second, smaller ring draws inside the lens and closes on the point",
+   "camera": "push", "cameraPurpose": "push in as the ring closes: the smaller point is the new information",
    "sound": "pulse on the ring", "hold": 0.5, "claims": []}
 ]}
 ```
@@ -113,8 +120,8 @@ Scene:
   "sfx_gain": 0.30, "music": null, "show_captions": false,
   "stations": [
     {
-      "eyebrow": "قمر واحد", "title": "كورة حوالين موبايلك", "duration": 2.6,
-      "say": "قمر واحد يحطك على سطح كورة.",
+      "eyebrow": "العدسة", "title": "الضوء في نقطة", "duration": 2.6,
+      "say": "العدسة بتحوّل الضوء كله في نقطة واحدة.",
       "camera": {"zoom": 1.0},
       "items": [
         {"type": "svg", "x": 0, "y": 0, "at": 0.15, "enter": "draw", "sfx": "reveal",
@@ -122,8 +129,8 @@ Scene:
       ]
     },
     {
-      "eyebrow": "قمر تاني", "title": "دايرة أضيق", "duration": 2.4,
-      "say": "قمر تاني يضيقها لدايرة.",
+      "eyebrow": "كل ما تقرّب", "title": "نقطة أصغر", "duration": 2.4,
+      "say": "وكل ما تقرّب، النقطة تصغر.",
       "camera": {"zoom": 1.0, "purpose": "push in as the ring appears: the ring is the new information",
                  "kf": [{"t": 0.0, "zoom": 1.0}, {"t": 1.8, "zoom": 1.05}]},
       "items": [
@@ -139,11 +146,23 @@ Notice what the conversion did and did not do: it kept the words untouched, turn
 item with an arrival time and a cue, moved the camera purpose into `camera.purpose`, and left the durations
 as estimates for the voice pass to replace.
 
+**The two arc commands are one circle, not two half circles.** `M-150 0 A150 150 0 1 0 150 0 A150 150 0 1 0 -150 0`
+starts at the left of the circle, draws the lower semicircle with `sweep=0`, then draws the upper semicircle
+back to the start with `sweep=0` again: the second arc runs the other way round the same circle, so the two
+halves close it. The failure case is a *mixed* pair — the first `sweep=0` and the second `sweep=1` — which
+retraces the same half twice and leaves a semicircle. Rendered in a browser, the form above is a complete
+circle; `examples/ar.json` uses the same two-arc form at a smaller radius, and the one-arc form
+`M-55 -20 A16 16 0 1 1 -54.9 -20 Z` closes a near-full circle by offsetting the end point by a tenth of a
+unit. Check any new arc by rendering it before it ships.
+
 ## 5 · Sound cues the engine actually has
 
-`reveal`, `hit_soft`, `sweep`, `pulse`, `resolve`, `chime`, `ink`, `transition`, `pop`, `whoosh`, `slide`,
-`boom`, `tick`, `riser`, `click`, `zap`, `success`, `error`, `camera`, `magic`. Writing a cue that is not
-on this list fails the scene check, and the fix is a different cue, not a new sound.
+There is one approved cue set and one place that defines it: the motion skill's
+`references/04-sound-design.md` Appendix A, the cue-to-event map. Name the event in your handoff ("reveal on
+the lens"), and the motion director picks the cue from that appendix. Do not carry a cue list of your own
+here: a second copy drifts, and a cue the engine does not have fails `make.py --check` while a cue outside the
+approved palette passes the check and still sounds wrong. The engine's full inventory is `scripts/sfx.py`;
+the appendix says which of those a film may use.
 
 ## 6 · Prove the handoff before it leaves
 

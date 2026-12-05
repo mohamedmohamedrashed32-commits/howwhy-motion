@@ -136,10 +136,17 @@ colour only where it means something.
 
 ### 8. Hand off in the scene's own shape
 The human review reads sections 1–7. The motion director reads the **handoff block**: one object per beat,
-keyed to the scene fields, with the exact words, the duration, the focal point, the action, the camera
-purpose, the sound cue and the claim numbers. The mapping, the required fields, a worked conversion and
-the commands that prove the result are in `references/handoff-to-motion.md`. Convert to scene JSON without
-guessing, or the handoff has failed.
+keyed to the scene fields, with the exact words, the focal point, the action, the camera purpose, the event a
+cue lands on and the claim numbers. The mapping, the required fields, a worked conversion and the commands
+that prove the result are in `references/handoff-to-motion.md`.
+
+**Where your work stops.** You deliver a *scene map*, not a shot list in seconds: one row per beat carrying
+the words, the focal point, the action, the camera intent and the cue event. The seconds, the item timings
+and the per-second `beatplan.md` belong to the motion director, because they need the measured voice clips
+and the engine's limits. So a `duration` you write is an estimate and is labelled as one, and if the motion
+director reports a beat that cannot be built as written, the words or the drawing intent change with them —
+never the measured read. Building the `scene.json` yourself is the motion director's step on that project;
+doing it from here is how the two skills drift apart.
 
 ## 4 · Output format
 

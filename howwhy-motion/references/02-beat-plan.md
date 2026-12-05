@@ -33,13 +33,19 @@ Timing is half the plan. The other half is what changes in the viewer's head. On
 
 | # | knows before | new (the one thing) | model after | claim # | exception |
 |---|---|---|---|---|---|
-| 1 | a phone "sends a signal" to a satellite | the satellite does not know the phone exists | the signal is one-way broadcast, not a conversation | - | - |
+| 1 | a battery "stores electricity" | it stores chemical energy and turns it back into current on demand | charge is not a tank of electrons waiting to be poured out | - | - |
 | 2 | … | … | … | 1 | beat 6: 6.4 s decoding hold |
 
 - **new** empty means the beat is decoration. Delete it or give it a job.
 - **model after** equal to **knows before** means the beat taught nothing.
 - **claim #** points at the row in `CLAIMS.md` (`14-verification-and-claims.md`).
 - **exception** carries the written reason for any broken rule.
+
+**If a beat teaches through a metaphor, the plan carries the mapping table (R38).** Two columns, what each
+element of the known thing stands for in the subject, every source with a target and every target with a
+source, plus the sentence that states where the analogy stops being true. A mapping written after the
+animation is a description of what got drawn, not a plan, and a source element with no target is decoration
+that costs a second and says nothing. `16-comprehension-and-metaphor.md` §2 has the worked mapping.
 
 ## 3. Rhythm check before you build
 
