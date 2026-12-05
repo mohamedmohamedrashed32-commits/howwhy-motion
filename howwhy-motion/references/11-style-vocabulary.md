@@ -6,7 +6,7 @@ A "style" here is a method: how the frame is made, how things move, what the sou
 
 | Style | What it is | Fits |
 |---|---|---|
-| **whiteboard** | a marker draws on a white board, camera pushes into each part, the drawing keeps living after it is finished | lessons, step-by-step explanations — the channel's home base |
+| **whiteboard** | a marker draws on a white board, camera pushes into each part, the drawing keeps living after it is finished | lessons, step-by-step explanations — the default look |
 | **plotter** | a pen with a spark draws on grid paper, three colours only, words light up with the voice | technical or idea explainers |
 | **chalkboard** | chalk on a green board with falling dust, animated proof | maths and physics |
 | **infographic** | huge numbers counting, shapes morphing between states, Apple-keynote energy | statistics, comparisons |

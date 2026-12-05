@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Procedural music beds for the How & Why channel (no licensing, tempo locked to the cut).
+"""Procedural music beds for this skill (no licensing, tempo locked to the cut).
 
 Usage:
   python3 scripts/music.py bed --vibe pulse --bpm 96 --bars 12 -o out/bed.wav

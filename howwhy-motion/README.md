@@ -1,11 +1,11 @@
-# How & Why — Living Motion Director (v5.0)
+# Living Motion Director (v5.0)
 
-A skill for making fast, narration-led 9:16 explainer videos for "إزاي وليه؟ | How & Why": custom
+A skill for making fast, narration-led 9:16 explainer videos in Egyptian Arabic: custom
 vector drawing frame by frame on a whiteboard (navy + orange identity), real imagery when the subject
 is real, designed sound, and a critique loop that rejects anything not clean.
 
 Written so that **any AI agent** — not only the one that wrote it — can pick it up, follow the rules,
-and produce a film that looks and sounds like the channel.
+and produce a film that looks and sounds like the reference films.
 
 ## Start here
 

@@ -2,7 +2,7 @@
 """Study a reference video: contact sheets, motion strips, palette, pace, sound density.
 
 Adapted from motalim-ai/motion-starter-kit (MIT, Copyright (c) 2026 Motalim),
-` .agents/skills/motion-from-reference/scripts/analyze.py`, for the How & Why skill.
+` .agents/skills/motion-from-reference/scripts/analyze.py`, for this skill.
 Behaviour is unchanged; the output contract and the reading instructions live in
 references/09-reference-analysis.md.
 

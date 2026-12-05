@@ -1,4 +1,4 @@
-/* How & Why — Living Motion Engine v2.0 (Studio Vector & Narration-Synced) */
+/* Living Motion Engine v2.0 (Studio Vector & Narration-Synced) */
 const C = {
   navy: '#0F1B33',
   navySoft: '#1E2D4D',

@@ -45,7 +45,7 @@ A phone plays almost nothing under ~300 Hz. A sub drop, boom or impact alone on 
 
 ## Building the bed
 
-The bed is composed, not licensed-by-luck. For this channel: minimal modern pulse, 88–104 bpm, no vocals, no lead melody, a kick or pulse on the beat, a soft pad, air on top. It must be **beat-mapped to the cut**: choose bpm so that a bar is a whole number of frames (at 96 bpm a beat is 0.625 s = 18.75 frames — round to 0.633 s or pick 100 bpm = 0.6 s = 18 frames).
+The bed is composed, not licensed-by-luck. For this format: minimal modern pulse, 88–104 bpm, no vocals, no lead melody, a kick or pulse on the beat, a soft pad, air on top. It must be **beat-mapped to the cut**: choose bpm so that a bar is a whole number of frames (at 96 bpm a beat is 0.625 s = 18.75 frames — round to 0.633 s or pick 100 bpm = 0.6 s = 18 frames).
 
 `scripts/music.py` generates beds procedurally (vibes: `pulse`, `ambient`, `cinematic`) so there is no licensing question and the tempo can be set to the cut.
 

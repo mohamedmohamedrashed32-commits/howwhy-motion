@@ -94,7 +94,7 @@ The engine ships `easeOutCubic`, `easeInOutCubic`, `easeOutBack`, `spring`. If y
 | push / slide with motion blur | 250–400 ms |
 | cross-fade + scale | 400–500 ms |
 | character swap | 500–700 ms |
-| end-card stagger (logo → tagline → rows → QR) | 250–400 ms between items |
+| end-card stagger (logo → tagline → rows → code) | 250–400 ms between items |
 | URL typing on an end card | 40–60 ms per character |
 
 Source: sudadom/arabic-motion-graphics-skill (measured from Arabic reels). Use them as defaults, then measure your own cut with `analyze.py`.

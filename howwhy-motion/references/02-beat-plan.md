@@ -62,7 +62,7 @@ Run these over the finished table:
 ```jsonc
 {
   "lang": "ar",                  // ar | en
-  "format": "9:16",              // 9:16 | 9:16 only for this channel
+  "format": "9:16",              // 9:16 | 9:16 only: the format this skill is for
   "speed": 1.0,                  // atempo applied to voice clips; stay 0.95–1.20
   "sfx_gain": 0.35,
   "music": "audio/bed.wav",      // null = no bed (only if the brief says so)

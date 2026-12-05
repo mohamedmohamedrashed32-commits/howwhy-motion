@@ -17,7 +17,7 @@ actually happen. Judging whether the move is *good* is still a person's job (§4
 
 ## 2 · The thresholds, and where they come from
 
-These are craft defaults, not measurements from his channel. They are set from the grammar in
+These are craft defaults, not measurements from the owner's films. They are set from the grammar in
 `13-shot-design-and-retention.md` and from what reads comfortably at phone size; treat them as a starting
 calibration and tighten them against his own films once there are films to measure.
 

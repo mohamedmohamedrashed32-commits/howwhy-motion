@@ -68,4 +68,4 @@ The default is a reasoned starting point, and his analytics outrank this file. A
 
 ## 7 · What the numbers do not say
 
-They do not say 35 s will beat 55 s for this channel, because no one has measured this channel. They say the association is negative and consistent with craft experience. So the policy is a default with a reason, not a law: if his own analytics later show a different optimum for his audience, that measurement replaces this one, and this file gets updated with the number and the date.
+They do not say 35 s will beat 55 s for these films, because no one has measured this audience. They say the association is negative and consistent with craft experience. So the policy is a default with a reason, not a law: if his own analytics later show a different optimum for his audience, that measurement replaces this one, and this file gets updated with the number and the date.

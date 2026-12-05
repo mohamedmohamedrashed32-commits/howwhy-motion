@@ -94,7 +94,7 @@ Mechanics that reliably hold attention in an explainer:
 2. **Pay the loop late.** Name the question early, answer it after the mechanism, not immediately.
 3. **Pattern interrupt every 15–25 s.** A colour flip, a full-bleed scene, a silence, a change of scale (orbit → street).
 4. **Show the consequence before the mechanism.** "11 km off the road" first, then why.
-5. **Concrete numbers beat adjectives.** 20,200 km, 300 m, 38 µs/day, 11 km/day. Numbers are the curiosity engine of this channel.
+5. **Concrete numbers beat adjectives.** 20,200 km, 300 m, 38 µs/day, 11 km/day. Numbers are the curiosity engine of this format.
 
 ## Continuity rules
 
@@ -133,7 +133,7 @@ Rhythm: something new at least every ~1.5 s in explainers, every ~0.8 s in kinet
 
 **3. Build → reveal → statement → sign-off** (8–12 s). For occasions: pattern detail fills the frame, camera pulls back to the full scene, a large slogan settles, a small logo fades in.
 
-For this channel the GPS/birr films are structure 2 with a science mechanism in the "value" block.
+The films this skill is written for are structure 2, with a science mechanism in the "value" block.
 
 ## Appendix C — the loop hook
 

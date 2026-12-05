@@ -41,4 +41,4 @@ Never copy the **content**: the script, the logo, the footage, the music, the br
 
 ## When there is no reference
 
-Use the channel defaults: 2–4 s per change, 30–45 s total, board + navy + orange, a designed bed at −14 LUFS, and the pacing table in `01-directing-craft.md`.
+Use the house defaults: 2–4 s per change, 30–45 s total, board + navy + orange, a designed bed at −14 LUFS, and the pacing table in `01-directing-craft.md`.

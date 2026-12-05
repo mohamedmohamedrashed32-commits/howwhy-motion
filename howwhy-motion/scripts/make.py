@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How & Why Living Motion Maker v2.0
+"""Living Motion Maker v2.0
 Usage:
   python3 scripts/make.py video.json [--check | --stills | --html] [-o out]
 """
@@ -361,7 +361,7 @@ scrub.oninput = () => { playing = false; cur = parseFloat(scrub.value); render(c
 requestAnimationFrame(tick);
 </script>
 """
-    return f"<!doctype html><html lang='{p.get('lang','ar')}'><meta charset=utf-8><title>How & Why Preview</title><style>{css}</style>{player_ui}"
+    return f"<!doctype html><html lang='{p.get('lang','ar')}'><meta charset=utf-8><title>Motion Preview</title><style>{css}</style>{player_ui}"
 
 
 def main():
