@@ -272,7 +272,7 @@ Three things about this list, before you read it:
 *Why:* a film passed every other gate and the owner's verdict was "مش حلو خالص". Measured, its beats were 42-67% empty tiles with 0-7 drawn segments: one object in white space. Density is what makes a beat read as motion graphics instead of a slide, and it is the difference between a whiteboard and a slide deck.
 *Check:* `python3 scripts/frame_density.py scene.json --stills out/stills --strict` prints the numbers per beat and per still and exits 1 on any finding. Without `--stills` it runs the structural half, which needs no browser and is what CI runs. The thresholds and the calibration table: `18-frame-density.md`.
 
-**R41-R51 · the flat-icon house style and its gates.** A second house style, measured from a
+**R41-R53 · the flat-icon house style and its gates.** A second house style, measured from a
 reference film (`19-flat-icon-house-style.md`), with the gates that keep it honest:
 
 - **R41** six colours, two accents (paper, pale fill, blue, orange, ink, grey; neither accent over 0.3%).
@@ -286,6 +286,8 @@ reference film (`19-flat-icon-house-style.md`), with the gates that keep it hone
 - **R49** the film closes on content, never a blank field (`scripts/frame_mass.py`).
 - **R50** the caption band is clear: no drawing inside it, 40 px minimum gap (`scripts/frame_mass.py`).
 - **R51** the title is visible in the rendered video, not only in the stills (`scripts/title_check.py`).
+- **R52** the drawing band is never blank: no frame may open empty at a beat change (`scripts/band_check.py`).
+- **R53** a film carries only its own language: no Arabic letters in an English film, no English words in an Arabic one (`scripts/lang_check.py`).
 
 ## 3. The pipeline
 
@@ -297,7 +299,7 @@ reference film (`19-flat-icon-house-style.md`), with the gates that keep it hone
 | 3 Voice | approved tone, one clip per line, measured durations (`scripts/audio_import.py --dir lines/<lang>`) | tone approved; durations measured from the track being rendered, never hardcoded (R47, `20-language-tracks.md`) |
 | 4 Sound test | bed + cues + duck under one line, mastered | owner has heard it |
 | 5 Animatic | picture locked to the real clips, unpolished | sync and story work |
-| 6 Render | 1080×1920, 30 fps, H.264 + AAC, −14 LUFS | `qa.py` passes, `title_check.py` passes (R51), `frame_mass.py` passes on the rendered frames (R48-R50) |
+| 6 Render | 1080×1920, 30 fps, H.264 + AAC, −14 LUFS | `qa.py` passes, `title_check.py` passes (R51), `band_check.py` passes (R52), `lang_check.py` passes (R53), `frame_mass.py` passes on the rendered frames (R48-R50) |
 | 7 Critique | `critique/vN.md` + fixes | zero blockers, zero majors |
 | 8 Deliver | MP4 + stills + project folder | owner's approval, then (and only then) upload |
 
@@ -312,6 +314,8 @@ python3 scripts/make.py video.json --html -o out       # interactive preview in 
 python3 scripts/make.py video.json -o out              # render MP4 (headless Chrome + ffmpeg)
 python3 scripts/qa.py out/video.mp4 --json             # loudness, peaks, gaps, frozen stretches
 python3 scripts/title_check.py out/video.mp4           # R51: the title chip is in the video, not just the stills
+python3 scripts/band_check.py out/video.mp4 --strict   # R52: no frame opens with an empty drawing band
+python3 scripts/lang_check.py scene.json               # R53: no wrong-language text anywhere in the film
 python3 scripts/frame_mass.py --stills out/stills --strict  # R48 same drawing band, R49 content at the close, R50 clear caption
 python3 scripts/qa.py out/video.mp4 --sheet out/s.png  # contact sheet from the finished file
 python3 scripts/music.py bed --vibe pulse --bpm 96 --bars 12 -o out/bed.wav

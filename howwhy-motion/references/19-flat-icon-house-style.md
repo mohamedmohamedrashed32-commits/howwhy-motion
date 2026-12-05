@@ -85,6 +85,18 @@ change when the film calls for it. The pop sits on the boundary, not on the line
 short and quiet enough that it never lands on a word. An SFX on an element appearing inside a
 beat fails. The bed ducks under the voice and lifts in the gaps.
 
+## The beat handoff (R52)
+
+A beat change is where this style breaks. The chip switches to the new idea the instant the
+station starts, so if the new drawing also starts at that instant the viewer gets a frame of
+empty paper between two ideas. Measured on a 42 s film at 5 fps, 14 of 210 frames had under
+0.5% ink in the drawing band, one at every boundary, lasting 0.2-0.6 s.
+
+The fix is a lead-in: each beat's drawing enters about **0.6 s before its station starts**, so
+at the frame the chip changes the drawing is already on screen, and the paths keep drawing into
+the first half second so the beat still moves. Check it with `scripts/band_check.py`; the band is
+rows 480-1340 of the frame (chip above, caption below), and 0.5% ink is the floor.
+
 ## Drawing craft: circles and the band
 
 - **A circle must be drawn with arc segments.** Four quadratic segments is an octagon, and at 1080
