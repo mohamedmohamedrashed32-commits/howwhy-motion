@@ -131,26 +131,32 @@ If you need word-level timings, use a forced aligner rather than guessing from w
 - Arabic-Indic numerals used as a pronunciation hack.
 - Changing the spoken wording after the audio was approved, without re-recording and re-syncing.
 
-## Which voice engine, and how the dictionary reaches it
+## Which voice, and how the dictionary reaches it
 
-The pipeline's default voice is **edge-tts**, called by `scripts/make.py` per station:
-`python -m edge_tts --voice <name> --rate=<speed> --text "<the say line>"`. The defaults are
-`ar-EG-ShakirNeural` for Arabic and `en-US-AndrewNeural` for English, and a scene can override both with
-`voice_name` and `speed`. The owner's own recordings are used by pointing a station's `voice` field at an
-audio file instead of a `say` line.
+This build has **no voice of its own**: it makes no call to a voice provider and needs no key. You pick the
+voice (the owner's current pick among the voices he auditioned, Puck as the base), generate or record the read
+outside the build, and import the clips:
 
-That matters for pronunciation because **edge-tts has no phoneme input**: you cannot hand it IPA. You control
-the read by controlling the text, which is why the pronunciation dictionary is a text transform and not a
-phoneme file:
+```bash
+python3 scripts/audio_import.py scene.json --voice 1=lines/01.wav --voice 2=lines/02.wav
+```
 
-1. `templates/pronunciation.json` holds, per line, the **spoken form** (what the TTS receives) and the
+`scripts/make.py` never synthesises a line. A station that carries `say` text and no `voice` clip stops the
+render and prints the import command for that station. The full contract is in
+[docs/AUDIO.md](../../docs/AUDIO.md).
+
+That matters for pronunciation because the control a provider gives you varies: some take IPA or SSML, some
+take text and nothing else. You control the read by controlling the text, which is why the pronunciation
+dictionary is a text transform and not a phoneme file:
+
+1. `templates/pronunciation.json` holds, per line, the **spoken form** (what the voice is given) and the
    **display form** (what appears on screen). They are allowed to differ, and often must: `٠.٠٦٧ ثانية` is
    spoken "سبعة وستين مللي ثانية".
 2. Numbers, units, acronyms and Latin words are rewritten in the spoken form using Arabic letters that the
    voice reads unambiguously, or kept in Latin if the voice handles them cleanly (it usually does for tech
    terms, and usually does not for bare digits in Arabic).
-3. A different TTS engine changes the rewrite rules, not the dictionary's structure. If you move to a voice
-   that accepts SSML or phonemes, the same two columns still describe the job.
+3. A different voice changes the rewrite rules, not the dictionary's structure. If the voice accepts SSML or
+   phonemes, the same two columns still describe the job, and the extra control goes in the spoken form.
 
 The check is unchanged: generate the read, listen to it, and record what you heard in the pronunciation file
 before anything is timed to it (R29).

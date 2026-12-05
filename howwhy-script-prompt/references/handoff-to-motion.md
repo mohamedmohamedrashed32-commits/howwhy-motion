@@ -29,7 +29,7 @@ built as written, the motion director comes back with the constraint that blocks
 
 ## 2 · Field mapping: beat → station
 
-A scene is `{"lang", "format", "voice_name", "speed", "music", "sfx_gain", "stations": [...]}`. Each beat
+A scene is `{"lang", "format", "voice_style", "speed", "music", "sfx_gain", "stations": [...]}`. Each beat
 becomes one station.
 
 | In your handoff block | In the scene | Required | Notes |
@@ -116,7 +116,7 @@ Scene:
 
 ```json
 {
-  "lang": "ar", "format": "9:16", "voice_name": "ar-EG-ShakirNeural", "speed": 1.0,
+  "lang": "ar", "format": "9:16", "speed": 1.0,
   "sfx_gain": 0.30, "music": null, "show_captions": false,
   "stations": [
     {

@@ -8,10 +8,10 @@ Four pieces: a scene file, a builder, a frame engine, and a set of checkers. Eve
             ▼
        scene.json  ──►  scripts/make.py  ──►  build/page.html  ──►  Chrome (headless)
             │                │                                        │
-            │                │  voice: edge-tts per station          │  engine.js renders
+            │                │  voice: your imported clips            │  engine.js renders
             │                │  music/SFX: music.py, sfx.py          │  frame(t) as SVG
             │                ▼                                        ▼
-            │           build/voice/*.mp3                      PNG frames (30 fps)
+            │           build/audio.wav (voice + sfx + music)                      PNG frames (30 fps)
             │                └──────────────► ffmpeg ◄───────────────┘
             │                                   │
             ▼                                   ▼
@@ -27,7 +27,7 @@ One JSON file per film. Top level:
 |---|---|
 | `lang` | `ar` or `en`; sets RTL and the default voice |
 | `format` | `9:16` (default) or `16:9` |
-| `voice_name`, `voice_style`, `speed` | which TTS voice, how it should read, and the rate |
+| `voice_style`, `speed` | how the read should sound, and the rate applied when a clip is imported |
 | `music`, `sfx_gain`, `show_captions` | bed file or `null`, SFX level, burned captions on or off |
 | `stations[]` | the beats, in order |
 
@@ -66,7 +66,7 @@ renderer without handling shaping yourself.
 
 ## The builder
 
-`scripts/make.py` does four things and no more: it generates or reuses the voice per station, it assembles
+`scripts/make.py` does four things and no more: it attaches and measures the audio you imported, it assembles
 `build/page.html` with the scene and the engine inlined, it drives Chrome through Playwright to screenshot
 every frame (or a set of stills), and it muxes the frames with the audio through ffmpeg.
 

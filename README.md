@@ -54,10 +54,10 @@ to meet the standard.
 | [`howwhy-script-prompt/SKILL.md`](howwhy-script-prompt/SKILL.md) | the writing half: the script, the runtime arithmetic, narration and sound direction, the handoff block, and the contract into the scene schema |
 | [`howwhy-motion/SKILL.md`](howwhy-motion/SKILL.md) | the operating manual: **39 numbered rules**, each with *what*, *why* and *how you check it*, the pipeline, and the engine commands |
 | [`howwhy-motion/references/`](howwhy-motion/references) | **17 reference files** — directing craft, beat planning, motion, sound, critique, assets, render checks, Arabic on screen, reference analysis, tooling, styles, pronunciation, shot design, verification, length, comprehension and metaphor, camera audit |
-| [`howwhy-motion/scripts/`](howwhy-motion/scripts) | the engine and the checkers: `make.py`, `engine.js`, `qa.py`, `music.py`, `sfx.py`, `analyze.py`, `claims_check.py`, `camera_audit.py` |
+| [`howwhy-motion/scripts/`](howwhy-motion/scripts) | the engine and the checkers: `make.py`, `engine.js`, `audio_import.py`, `qa.py`, `music.py`, `sfx.py`, `analyze.py`, `claims_check.py`, `camera_audit.py` |
 | [`howwhy-motion/templates/`](howwhy-motion/templates) | the four documents every project starts from |
 | [`howwhy-motion/examples/`](howwhy-motion/examples) | three working scene files you can render right now |
-| [`docs/`](docs) | [architecture](docs/ARCHITECTURE.md), [setup](docs/SETUP.md), and [what is proven and what is not](docs/VALIDATION.md) |
+| [`docs/`](docs) | [architecture](docs/ARCHITECTURE.md), [setup](docs/SETUP.md), [audio: import a read](docs/AUDIO.md), and [what is proven and what is not](docs/VALIDATION.md) |
 | [`AGENTS.md`](AGENTS.md) | the entry point for an AI agent: what to read, in what order, and which gates it must not skip |
 
 ### The four templates
@@ -72,7 +72,8 @@ to meet the standard.
 ## Quick start
 
 ```bash
-python3 -m pip install -r requirements.txt          # numpy, pillow, edge-tts, playwright
+python3 -m pip install -r requirements.txt          # numpy, pillow, playwright
+python3 scripts/audio_import.py scene.json --voice 1=clip.wav   # attach your read; the timing is measured from it
 python3 scripts/make.py examples/ar.json --check    # validate: no browser needed
 python3 scripts/make.py examples/ar.json --stills -o out/ar   # key frames + contact sheet
 python3 scripts/make.py examples/ar.json -o out/ar            # render the MP4
@@ -117,9 +118,8 @@ and 3.12, with no browser and no network.
 
 ## Requirements
 
-ffmpeg, Python 3.9+, numpy, pillow, and a Chromium (Playwright's, or a system Chrome). Voice generation uses
-`edge-tts` and needs internet the first time, or you supply your own clips. Arabic fonts ship in
-`assets/fonts`. Exact versions, install commands and the no-browser path: [docs/SETUP.md](docs/SETUP.md).
+ffmpeg, Python 3.9+, numpy, pillow, and a Chromium (Playwright's, or a system Chrome). The build makes no voice of its own: you import a ready read and it measures the timing from it
+([docs/AUDIO.md](docs/AUDIO.md)). Arabic fonts ship in `assets/fonts`. Exact versions, install commands and the no-browser path: [docs/SETUP.md](docs/SETUP.md).
 
 ## Status: what is proven and what is not
 

@@ -26,7 +26,6 @@ TYPES = {
     "card", "callout", "icon", "number", "word", "bubble", "image", "text"
 }
 ENTER = {"draw", "rise", "pop", "slam", "drop", "slide_left", "slide_right", "fade", "spin", "swing"}
-VOICES = {"ar": "ar-EG-ShakirNeural", "en": "en-US-AndrewNeural"}
 
 
 def decode(path, speed=1.0):
@@ -49,26 +48,39 @@ def decode(path, speed=1.0):
     return np.frombuffer(raw, np.float32).astype(float)
 
 
-def speak(p, base):
-    """Generate cached voiceover per station if 'say' is provided without 'voice'."""
-    name = p.get("voice_name") or VOICES.get(p.get("lang"), VOICES["en"])
-    rate = p.get("rate", "+0%")
-    os.makedirs(os.path.join(base, "voice"), exist_ok=True)
-    for s in p.get("stations", []):
-        if not s.get("say") or s.get("voice"):
-            continue
-        key = hashlib.md5(f"{name}|{rate}|{s['say']}".encode()).hexdigest()[:12]
-        f = os.path.join("voice", key + ".mp3")
-        out = os.path.join(base, f)
-        if not os.path.isfile(out):
-            r = subprocess.run(
-                [sys.executable, "-m", "edge_tts", "--voice", name, f"--rate={rate}", "--text", s["say"], "--write-media", out + ".part"],
-                capture_output=True, text=True
+def attach_audio(p, base):
+    """Attach the audio the director imported. This build has no text-to-speech.
+
+    A station carries `voice`: a path to a ready audio file (relative to the scene, or absolute).
+    Its duration is measured from that file plus the station's `pause`. A scene with no audio at all
+    builds a silent cut from the authored durations, and says so.
+    """
+    stations = p.get("stations", [])
+    silent = 0
+    for i, s in enumerate(stations, 1):
+        if s.get("voice"):
+            vf = os.path.join(base, s["voice"]) if not os.path.isabs(s["voice"]) else s["voice"]
+            s["voice"] = vf
+            if not os.path.isfile(vf):
+                raise SystemExit(
+                    f"station {i}: voice file missing: {vf}\n"
+                    f"import the clip first: python3 scripts/audio_import.py scene.json --voice {i}=clip.wav\n"
+                    "see docs/AUDIO.md"
+                )
+            pause_after = float(s.get("pause", 0.25))
+            s["duration"] = round(len(decode(vf, speed=float(p.get("speed", 1.0)))) / sfx.SR + pause_after, 2)
+        elif s.get("say"):
+            raise SystemExit(
+                f"station {i}: has 'say' text but no 'voice' clip, and this build has no text-to-speech.\n"
+                "Record or generate the line with the voice you chose, then import it:\n"
+                f"  python3 scripts/audio_import.py scene.json --voice {i}=clip.wav\n"
+                "see docs/AUDIO.md"
             )
-            if r.returncode:
-                raise SystemExit("voice failed (needs internet + edge-tts, or supply pre-rendered 'voice' files):\n" + r.stderr[-400:])
-            os.replace(out + ".part", out)
-        s["voice"] = f
+        else:
+            silent += 1
+    if stations and silent == len(stations):
+        print("no voice attached: building a silent cut from the authored durations", file=sys.stderr)
+    return p
 
 
 def validate(p, base):
@@ -109,6 +121,8 @@ def validate(p, base):
             pause_after = float(s.get("pause", 0.25))
             s["duration"] = round(len(decode(vf, speed=speed)) / sfx.SR + pause_after, 2)
 
+        if s.get("say") and not s.get("voice"):
+            print(f"note: {w}: has say text and no voice clip yet; import one before rendering", file=sys.stderr)
         d = float(s.get("duration", 0))
         if d <= 0.5:
             errs.append(f"{w}: duration ({d}s) must be > 0.5s")
@@ -390,7 +404,7 @@ def main():
         p["music"] = os.path.join(base, p["music"])
 
     if not (a.check or a.html or a.stills or a.beats or a.contact):
-        speak(p, base)
+        attach_audio(p, base)
     validate(p, base)
     if a.check:
         print("OK")

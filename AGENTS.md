@@ -39,10 +39,10 @@ is not optional: skipping it is how a good plan becomes a slideshow.
 - `howwhy-script-prompt/SKILL.md` — the writing half, plus its `references/`.
 - `howwhy-motion/SKILL.md` — the operating manual: 39 numbered rules, the pipeline, the engine commands.
 - `howwhy-motion/references/` — 17 files the rules point into. Read the one a rule names, not all of them.
-- `howwhy-motion/scripts/` — the engine and the checkers you will run.
+- `howwhy-motion/scripts/` — the engine, the checkers, and `audio_import.py`: the build makes no voice of its own, you import a ready read and it measures the timing from it (`docs/AUDIO.md`).
 - `howwhy-motion/templates/` — the four documents every project starts from.
 - `howwhy-motion/examples/` — three scene files the CI runs on; render one to see the engine working.
-- `docs/` — architecture, setup, and what is and is not proven.
+- `docs/` — architecture, setup, audio import, and what is and is not proven.
 
 ## The rules that decide arguments
 

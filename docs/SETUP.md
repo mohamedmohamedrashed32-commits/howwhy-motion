@@ -10,12 +10,11 @@ Two minutes, one machine. Nothing here needs a GPU, a cloud account or a paid se
 | ffmpeg | 8.1.3 | mux the audio, measure the cut | `apt install ffmpeg`, `brew install ffmpeg` |
 | numpy | 2.2.6 | sound synthesis, QA maths | `pip install -r requirements.txt` |
 | pillow | 12.3.0 | contact sheets, reference analysis | same |
-| edge-tts | 7.4.2 | voice generation from `say` text | only for voice; supply `voice` files to skip it |
 | a Chromium | any current | renders the frames | bundled Playwright browser, or a system Chrome |
 | fonts | in `assets/fonts` | Arabic display and body text | nothing to install, they ship here |
 
 `requirements.txt` pins the versions these examples were checked with. There is no lockfile because there
-are no transitive dependencies that matter: numpy, pillow and the TTS client are the whole tree.
+are no transitive dependencies that matter: numpy and pillow are the whole tree.
 
 ## Install
 
@@ -48,8 +47,8 @@ python3 scripts/make.py examples/ar.json --html -o out/ar        # interactive p
 python3 scripts/make.py examples/ar.json -o out/ar               # MP4 (Chrome + ffmpeg)
 ```
 
-The first render generates the voice with `edge-tts`, which needs internet. After that the clips are
-cached in the project folder, and a scene that supplies its own `voice` files needs no network at all.
+A render uses the audio you imported with `scripts/audio_import.py`, and measures the cut from it
+([AUDIO.md](AUDIO.md)). The build never synthesises a voice and never touches the network.
 
 ## Server notes
 
