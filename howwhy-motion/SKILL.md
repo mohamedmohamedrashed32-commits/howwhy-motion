@@ -288,6 +288,7 @@ reference film (`19-flat-icon-house-style.md`), with the gates that keep it hone
 - **R51** the title is visible in the rendered video, not only in the stills (`scripts/title_check.py`).
 - **R52** the drawing band is never blank: no frame may open empty at a beat change (`scripts/band_check.py`).
 - **R53** a film carries only its own language: no Arabic letters in an English film, no English words in an Arabic one (`scripts/lang_check.py`).
+- **R54** the film ends on a card that names the handle of the channel it is going to and restates the takeaway; an English film never ends on the Arabic handle (`scripts/endcard.py`).
 
 ## 3. The pipeline
 
@@ -299,7 +300,7 @@ reference film (`19-flat-icon-house-style.md`), with the gates that keep it hone
 | 3 Voice | approved tone, one clip per line, measured durations (`scripts/audio_import.py --dir lines/<lang>`) | tone approved; durations measured from the track being rendered, never hardcoded (R47, `20-language-tracks.md`) |
 | 4 Sound test | bed + cues + duck under one line, mastered | owner has heard it |
 | 5 Animatic | picture locked to the real clips, unpolished | sync and story work |
-| 6 Render | 1080×1920, 30 fps, H.264 + AAC, −14 LUFS | `qa.py` passes, `title_check.py` passes (R51), `band_check.py` passes (R52), `lang_check.py` passes (R53), `frame_mass.py` passes on the rendered frames (R48-R50) |
+| 6 Render | 1080×1920, 30 fps, H.264 + AAC, −14 LUFS | `qa.py` passes, `title_check.py` passes (R51), `band_check.py` passes (R52), `lang_check.py` passes (R53), `endcard.py --check` passes (R54), `frame_mass.py` passes on the rendered frames (R48-R50) |
 | 7 Critique | `critique/vN.md` + fixes | zero blockers, zero majors |
 | 8 Deliver | MP4 + stills + project folder | owner's approval, then (and only then) upload |
 
@@ -316,6 +317,7 @@ python3 scripts/qa.py out/video.mp4 --json             # loudness, peaks, gaps, 
 python3 scripts/title_check.py out/video.mp4           # R51: the title chip is in the video, not just the stills
 python3 scripts/band_check.py out/video.mp4 --strict   # R52: no frame opens with an empty drawing band
 python3 scripts/lang_check.py scene.json               # R53: no wrong-language text anywhere in the film
+python3 scripts/endcard.py --check scene-ar.json scene-en.json  # R54: the end card names the right channel
 python3 scripts/frame_mass.py --stills out/stills --strict  # R48 same drawing band, R49 content at the close, R50 clear caption
 python3 scripts/qa.py out/video.mp4 --sheet out/s.png  # contact sheet from the finished file
 python3 scripts/music.py bed --vibe pulse --bpm 96 --bars 12 -o out/bed.wav

@@ -189,3 +189,19 @@ caught the baseOpacity bug, where the title never appeared in any video but appe
 still.
 
 Both checks are meant to be run on the rendered output before anything is shown.
+
+## The end card (R54)
+
+The last 2.5-4 s is a card, inside the total length and not added to it. It carries two things and
+nothing else: the takeaway in the same words the film used, and the handle of the channel the film
+is going to.
+
+The handle is the part that goes wrong. A set of English films once shipped ending on the Arabic
+channel's handle, so every English viewer was sent somewhere that could not help them; the picture
+was right, the caption was right, and nothing caught it until a person read the last frame.
+
+- One handle, and it is the channel's own. Arabic films and English films never share one.
+- `scripts/endcard.py --append scene.json --handle @SomeHandle --takeaway "the line"` writes the
+  card in the scene's language and direction; `--check` fails a build whose card is short, carries
+  no handle, carries two, or where the two languages share one.
+- A bare `@handle` is exempt from R53, in both languages: a name has no translation.

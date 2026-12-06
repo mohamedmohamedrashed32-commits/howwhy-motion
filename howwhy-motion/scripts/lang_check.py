@@ -8,7 +8,8 @@ captions and every text item - and fails when it finds the other language.
 
 Rules, by the scene's `lang`:
   en  no Arabic letters anywhere (U+0621-U+064A), and no Arabic-Indic digits
-  ar  no Latin words of three letters or more. Units and single letters are allowed
+  ar  no Latin words of three letters or more. A brand handle ("@SomeHandle") is exempt in
+      both languages: it is a name, it has no translation, and the end card must carry it. Units and single letters are allowed
       ("2°/s", "15°/h", "400 Hz"), because a film that puts its numbers in Latin digits
       on purpose must not be failed for it. A Latin word inside brackets is allowed too:
       "نموذج لغوي (LLM)" is how an Arabic film names a term that only exists in English.
@@ -29,6 +30,7 @@ import sys
 ARABIC = re.compile(r"[\u0621-\u064A\u0660-\u0669]")
 LATIN_WORD = re.compile(r"[A-Za-z]{3,}")
 PARENS = re.compile(r"\([^)]*\)|（[^）]*）")
+HANDLE = re.compile(r"@[A-Za-z0-9_.]{2,}")
 
 
 def strings(scene):
@@ -65,6 +67,7 @@ def main():
     findings = []
     for where, text in strings(scene):
         probe = PARENS.sub(" ", text) if lang == "ar" else text
+        probe = HANDLE.sub(" ", probe)
         hit = pattern.search(probe)
         if hit:
             findings.append((where, hit.group(0), text))
